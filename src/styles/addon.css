@@ -12,7 +12,8 @@
 .cs-slant .cut { fill: var(--bg); }
 .cs-slant .line { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .8; vector-effect: non-scaling-stroke; }
 
-.cs-hero { padding: 24px 0 36px; }
+.cs-hero { padding: 24px 0 8px; }
+.cs-intro { padding-bottom: 36px; }
 .cs-hero .lede { margin-top: 22px; max-width: 60ch; }
 .meta {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
@@ -26,7 +27,8 @@
 .link-chips a { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; text-decoration: none; padding: 9px 16px 12px; }
 .link-chips svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 
-.cs-section { margin-top: 136px; scroll-margin-top: 96px; }
+/* Room for the header and the pinned download bar when a link jumps to a section */
+.cs-section { margin-top: 136px; scroll-margin-top: 175px; }
 /* Section divider: centered label with a rule on each side, spanning the full content width */
 .cs-section .num {
   display: flex; align-items: center; justify-content: center; gap: 24px; text-align: center;
@@ -137,14 +139,36 @@ figure.fig figcaption { text-align: center; }
 }
 
 /* ---------- Downloads ---------- */
-/* The two pack buttons: the biggest, brightest controls on the page, in the add-on's color.
+/* One download bar under the title, always on screen: on screens too short to show it, it waits
+   at the bottom until the page scrolls to its spot; once the page scrolls past, it pins under the
+   header. DownloadBar.jsx adds .is-pinned-bottom / .is-pinned-top to match. */
+.dl-sentinel { height: 1px; margin-top: 20px; }
+.dl-sentinel-end { height: 1px; }
+.dl-bar {
+  position: sticky; top: 65px; bottom: 0; z-index: 15; /* top: just under the header (64px + its border) */
+  padding: 12px 0;
+  /* A page-colored band the full width of the screen, so content never shows beside the card.
+     While pinned, the edge facing the page gets an accent rule. (border-image outset never widens the page.) */
+  --rule-top: var(--bg); --rule-bottom: var(--bg);
+  border-image: linear-gradient(var(--rule-top) 3px, var(--bg) 0 calc(100% - 3px), var(--rule-bottom) 0) fill 0 / / 0 100vmax;
+}
+.dl-bar.is-pinned-top { --rule-bottom: var(--accent); }
+.dl-bar.is-pinned-bottom { --rule-top: var(--accent); }
+.dl-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 12px 12px 12px 20px; background: var(--surface);
+  border: 1px solid var(--line); border-left: 4px solid var(--accent);
+}
+.dl-label { margin: 0; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.dl-label b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-label small { font-size: 13px; color: var(--muted); }
+
+/* The pack buttons: the biggest, brightest controls on the page, in the add-on's color.
    Beveled like every other button; pressing flips the bevel. */
-.dl-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-.cs-hero .dl-buttons { margin-top: 28px; }
-#download .dl-buttons { justify-content: center; margin-top: 28px; }
+.dl-buttons { display: flex; flex: none; gap: 10px; }
 .dl-btn {
   display: inline-flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1.1;
-  padding: 13px 22px 17px; border: 2px solid var(--btn-edge);
+  padding: 11px 20px 15px; border: 2px solid var(--btn-edge);
   background: color-mix(in srgb, var(--accent) var(--btn-mix), #000); color: var(--btn-ink);
   box-shadow: var(--bevel-accent);
   transition: filter .15s ease, transform .15s ease;
@@ -153,38 +177,17 @@ figure.fig figcaption { text-align: center; }
 .dl-btn:active { transform: translateY(1px); box-shadow: var(--bevel-pressed); filter: none; }
 .dl-btn svg { width: 22px; height: 22px; flex: none; }
 .dl-text { display: flex; align-items: baseline; gap: 10px; }
-.dl-text b { font-size: 18px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.dl-text b { font-size: 17px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
 .dl-text small {
   font-size: 11.5px; font-weight: 800; letter-spacing: .1em; padding: 3px 6px 2px;
   background: rgba(0, 0, 0, .22); color: inherit;
 }
 
-/* Pinned to the bottom of the screen on add-on pages */
-.dl-dock {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-top: 3px solid var(--accent);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, .12);
-  /* Holds still between add-on pages (only its text and color cross-fade); slides with the page to and from the Grid */
-  view-transition-name: download-dock;
-}
-.dl-dock .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.dl-label { margin: 0; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-.dl-label b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dl-label small { font-size: 13px; color: var(--muted); }
-.dl-dock .dl-buttons { flex: none; flex-wrap: nowrap; gap: 10px; }
-.dl-dock .dl-btn { padding: 10px 18px 14px; }
-.dl-dock .dl-text b { font-size: 16px; }
-/* Room under the page so the dock never hides the footer */
-:root:has(.dl-dock) .site-footer { padding-bottom: 150px; }
-
-/* Install steps under the bottom buttons */
-.install-steps { list-style: none; counter-reset: s; margin: 32px auto 0; padding: 0; max-width: 820px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.install-steps li { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; }
-.install-steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 10px; font-weight: 800; font-size: 14px; background: var(--accent-soft); color: var(--accent-ink); }
-.install-steps b { display: block; font-size: 15.5px; margin-bottom: 2px; }
+/* Install steps under the download bar */
+.install-steps { list-style: none; counter-reset: s; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.install-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-content: start; background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; }
+.install-steps li::before { counter-increment: s; content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; font-weight: 800; font-size: 14px; background: var(--accent-soft); color: var(--accent-ink); }
+.install-steps b { display: block; font-size: 15px; line-height: 1.35; }
 .install-steps span { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
 /* Secondary page links: neutral, so the pack buttons stay the obvious action */
@@ -193,20 +196,19 @@ figure.fig figcaption { text-align: center; }
 
 @media (max-width: 900px) {
   .dl-label small { display: none; }
+  .install-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .install-steps li { padding: 12px 14px; }
 }
 @media (max-width: 700px) {
-  /* Phones: the dock is just the two buttons, side by side across the full width */
-  .dl-dock { padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
-  .dl-dock .wrap { display: block; }
+  /* Phones: the bar is just the two buttons, side by side across the full width */
+  .dl-bar { padding: 10px 0; }
+  .dl-card { display: block; padding: 0; background: none; border: 0; }
   .dl-label { display: none; }
-  .dl-dock .dl-buttons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-  .dl-dock .dl-btn { justify-content: center; padding: 11px 10px 15px; gap: 8px; }
-  .dl-dock .dl-text { flex-direction: column; align-items: flex-start; gap: 3px; }
-  .dl-dock .dl-text b { font-size: 15px; }
-  .dl-dock .dl-text small { font-size: 10px; padding: 2px 5px 1px; }
-  .dl-dock .dl-btn svg { width: 20px; height: 20px; }
-  .cs-hero .dl-buttons, #download .dl-buttons { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .cs-hero .dl-btn, #download .dl-btn { justify-content: center; }
-  .install-steps { grid-template-columns: minmax(0, 1fr); }
-  :root:has(.dl-dock) .site-footer { padding-bottom: 130px; }
+  .dl-buttons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  .dl-btn { justify-content: center; padding: 10px 10px 14px; gap: 8px; }
+  .dl-text { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .dl-text b { font-size: 15px; }
+  .dl-text small { font-size: 10px; padding: 2px 5px 1px; }
+  .dl-btn svg { width: 20px; height: 20px; }
+  .cs-section { scroll-margin-top: 150px; }
 }

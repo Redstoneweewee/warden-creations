@@ -4,7 +4,7 @@ The Warden Creations add-on site: a Grid of every add-on and a page for each one
 
 - **Stack:** React 19, React Router 7, Vite 6. Plain CSS, no UI framework.
 - **Content:** `src/data/addons.js` (every add-on, its page sections, colors, and download links) and `src/data/site.js` (the Grid's hero, About, contacts, and key moments). Adding an add-on is one entry in `addons.js`.
-- **Downloads:** each add-on's `downloads: { res, bhv }` fills the download dock pinned to the bottom of its page. An add-on without them links to its MCPEDL or CurseForge page instead.
+- **Downloads:** each add-on's `downloads: { res, bhv }` fills the download bar under its title, which stays on screen: it waits at the bottom of the screen until you reach it, then pins under the header as you scroll. An add-on without them links to its MCPEDL or CurseForge page instead.
 - **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine.
 
 ## Structure
@@ -14,7 +14,7 @@ src/
   main.jsx              router setup
   App.jsx               layout: header, page, footer, scroll restoration
   pages/                Home (the Grid), AddonPage, NotFound
-  components/           tiles, cards, banners, header/footer, download dock, section blocks
+  components/           tiles, cards, banners, header/footer, download bar, section blocks
   hooks/useBannerFade   fades the add-on banner as you scroll
   lib/slides.js         page-slide direction
   data/                 all site content
@@ -25,7 +25,7 @@ tools/check_layout.py   responsive check: screenshots every page on phone, table
 
 ## Page slides
 
-Same motion as the portfolio. The pages form one row: the Grid, then the add-ons in order, looping. Moving right along the row slides the new page in from the right; moving left, from the left. React Router's `viewTransition` runs the View Transitions API, and `lib/slides.js` sets the direction before each change, including the browser's back and forward buttons. The header and download dock hold still while the page slides. Browsers without View Transitions, and visitors who prefer reduced motion, get instant page changes.
+Same motion as the portfolio. The pages form one row: the Grid, then the add-ons in order, looping. Moving right along the row slides the new page in from the right; moving left, from the left. React Router's `viewTransition` runs the View Transitions API, and `lib/slides.js` sets the direction before each change, including the browser's back and forward buttons. The header holds still while the page slides. Browsers without View Transitions, and visitors who prefer reduced motion, get instant page changes.
 
 ## Run locally
 

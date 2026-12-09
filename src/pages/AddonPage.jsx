@@ -3,7 +3,7 @@ import { useParams } from "react-router";
 import AddonSection, { Stats } from "../components/AddonSections";
 import SlideLink from "../components/SlideLink";
 import Icon from "../components/Icon";
-import DownloadDock, { PackButtons } from "../components/DownloadDock";
+import DownloadBar from "../components/DownloadBar";
 import useBannerFade from "../hooks/useBannerFade";
 import { themeVars } from "../lib/themeVars";
 import { addons, addonBySlug } from "../data/addons";
@@ -47,7 +47,12 @@ function Addon({ addon }) {
           </p>
           <h1 className="h1">{addon.title}</h1>
           <p className="lede">{addon.lede}</p>
-          <PackButtons addon={addon} />
+        </section>
+
+        <DownloadBar addon={addon} />
+
+        <section className="cs-intro">
+          <InstallSteps addon={addon} />
           <dl className="meta">
             {addon.meta.map(([dt, dd]) => (
               <div key={dt}>
@@ -76,38 +81,34 @@ function Addon({ addon }) {
           <AddonSection key={section.id} section={section} />
         ))}
 
-        <section className="cs-section" id="download">
-          <div className="prose">
-            <span className="num">Get it</span>
-            <h2 className="h2">Download {addon.name}</h2>
-            <p>Free for Minecraft Bedrock.</p>
-          </div>
-          <PackButtons addon={addon} />
-          <ol className="install-steps">
-            {addon.downloads ? (
-              <>
-                <li><b>Download both packs</b><span>The resource pack (RES) and the behavior pack (BHV).</span></li>
-                <li><b>Open each file</b><span>Minecraft imports them on its own.</span></li>
-                <li><b>Turn them on</b><span>Add both packs to your world in its settings.</span></li>
-              </>
-            ) : (
-              <>
-                <li><b>Download the add-on</b><span>From its page on {addon.links.mcpedl ? "MCPEDL" : "CurseForge"}.</span></li>
-                <li><b>Open the file</b><span>Minecraft imports it on its own.</span></li>
-                <li><b>Turn it on</b><span>Add the packs to your world in its settings.</span></li>
-              </>
-            )}
-          </ol>
-          <PageLinks links={addon.links} />
-        </section>
-
         <SlideLink className="next themed" style={themeVars(next)} to={`/addons/${next.slug}`}>
           <small>Next add-on</small>
           <span>{next.name}</span>
         </SlideLink>
       </main>
-      <DownloadDock addon={addon} />
     </div>
+  );
+}
+
+// How to install, right under the download bar
+function InstallSteps({ addon }) {
+  const both = addon.downloads?.res && addon.downloads?.bhv;
+  return (
+    <ol className="install-steps">
+      {both ? (
+        <>
+          <li><b>Download both packs</b><span>The resource pack (RES) and the behavior pack (BHV).</span></li>
+          <li><b>Open each file</b><span>Minecraft imports them on its own.</span></li>
+          <li><b>Turn them on</b><span>Add both packs to your world in its settings.</span></li>
+        </>
+      ) : (
+        <>
+          <li><b>Download the add-on</b><span>From its page on {addon.links.mcpedl ? "MCPEDL" : "CurseForge"}.</span></li>
+          <li><b>Open the file</b><span>Minecraft imports it on its own.</span></li>
+          <li><b>Turn it on</b><span>Add the packs to your world in its settings.</span></li>
+        </>
+      )}
+    </ol>
   );
 }
 

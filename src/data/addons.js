@@ -13,8 +13,8 @@
 //   problem  one highlighted sentence            { type: "problem", text }
 //   callout  dashed note                         { type: "callout", text }
 //
-// downloads: { res, bhv } are the direct pack links shown in the always-visible download dock
-// (components/DownloadDock.jsx). Without them the dock points to the add-on's MCPEDL or CurseForge page.
+// downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
+// (components/DownloadBar.jsx). Without them the bar points to the add-on's MCPEDL or CurseForge page.
 // cover is the key art (collection cards, add-on page); tile/tileFocus optionally override it on the bento.
 
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
