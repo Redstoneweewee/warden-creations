@@ -3,6 +3,7 @@
 The Warden Creations add-on site: a Grid of every add-on and a page for each one. It's built from the grid view of my portfolio ([Redstoneweewee.github.io](https://redstoneweewee.github.io/work.html)) with the same styles, layout, and page slides, ported to React.
 
 - **Stack:** React 19, React Router 7, Vite 6. Plain CSS, no UI framework.
+- **Direct links:** the build writes a real `addons/<slug>.html` for every add-on (see `vite.config.js`), so links straight to an add-on page return 200 on GitHub Pages and preview with that add-on's name, blurb, and banner.
 - **Content:** `src/data/addons.js` (every add-on, its page sections, colors, and download links) and `src/data/site.js` (the Grid's hero, About, contacts, and key moments). Adding an add-on is one entry in `addons.js`.
 - **Downloads:** each add-on's `downloads: { res, bhv }` fills the download bar under its title, which stays on screen: it waits at the bottom of the screen until you reach it, then pins under the header as you scroll. An add-on without them links to its MCPEDL or CurseForge page instead.
 - **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine.
