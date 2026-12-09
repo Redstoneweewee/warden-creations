@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Match the page canvas before the CSS arrives, so loading never flashes white in dark mode -->
+    <style>
+      html { background: #f6f5f1; }
+      @media (prefers-color-scheme: dark) { html { background: #0d0d10; } }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warden Creations · Minecraft Bedrock Add-ons</title>
+    <meta name="description" content="Minecraft Bedrock add-ons by Warden Creations: Simple Arsenal, Minecraft Fortify, Warden Equipment, and more. 3.8M+ downloads." />
+    <meta property="og:title" content="Warden Creations · Minecraft Bedrock Add-ons" />
+    <meta property="og:description" content="3D guns, ten armor sets, Warden gear, and more. 3.8M+ downloads." />
+    <meta property="og:image" content="%BASE_URL%img/fortify/banner.webp" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

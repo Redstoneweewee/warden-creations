@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+
+# Local image build: points at private asset folders on this machine (output is committed in public/img)
+tools/build_images.py
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+.claude/settings.local.json

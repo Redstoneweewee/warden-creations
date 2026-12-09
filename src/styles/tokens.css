@@ -1,0 +1,73 @@
+/* Tokens: the portfolio's palette (Redstoneweewee.github.io/assets/style.css), light and dark by prefers-color-scheme.
+   Layout and visual language inspired by Studio Nikita (Nikita Rochiramani), studio-nikita.com. */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --raised: #efede7;
+  --text: #16161a;
+  --muted: #5c5c66;
+  --faint: #8a8a94;
+  --line: #e2e0da;
+  --accent: #495362;
+  --accent-soft: #e7e9ed;
+  --accent-ink: #343c48;
+  --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 8px 24px rgba(20, 20, 30, .07);
+  --btn-mix: 82%; /* beveled buttons darken the accent in light mode for white text */
+  --btn-ink: #ffffff;
+  --btn-edge: #e9e7e1;
+  --bevel-hi: rgba(255, 255, 255, .55);
+  --btn-hover: #ffffff;
+  --bevel: inset 0 -4px 0 rgba(0, 0, 0, .16), inset 0 3px 0 var(--bevel-hi);
+  --bevel-sm: inset 0 -3px 0 rgba(0, 0, 0, .16), inset 0 2px 0 var(--bevel-hi);
+  --bevel-accent: inset 0 -4px 0 rgba(0, 0, 0, .28), inset 0 3px 0 rgba(255, 255, 255, .24);
+  --bevel-pressed: inset 0 3px 0 rgba(0, 0, 0, .2);
+  --wrap: 1120px;
+  --prose: 680px;
+  --tile-ink: #16161a;
+  --render-bg: #0d0d12;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d10;
+    --surface: #17171c;
+    --raised: #1f1f26;
+    --text: #f0f0f3;
+    --muted: #a5a5b0;
+    --faint: #74747f;
+    --line: #2a2a32;
+    --accent: #c6dcfe;
+    --accent-soft: #13274a;
+    --accent-ink: #cfe2ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .35);
+    --btn-mix: 100%;
+    --btn-ink: #111114;
+    --btn-edge: #000000;
+    --tile-ink: #ffffff;
+    --bevel-hi: rgba(255, 255, 255, .08);
+    --btn-hover: #292931;
+    color-scheme: dark;
+  }
+}
+
+/* Per-add-on accents. Each add-on (src/data/addons.js) passes its colors as --t-* custom properties
+   (components/themeVars.js); .themed maps them onto the shared tokens for the current color scheme.
+   --tile is the Grid tile background, --tile-deep the dark band behind its picture. */
+.themed {
+  --accent: var(--t-accent);
+  --accent-soft: var(--t-soft);
+  --accent-ink: var(--t-ink);
+  --tile: var(--t-tile);
+  --tile-deep: var(--t-deep);
+  --eyebrow: var(--t-accent);
+}
+@media (prefers-color-scheme: dark) {
+  .themed {
+    --accent: var(--t-accent-d);
+    --accent-soft: var(--t-soft-d);
+    --accent-ink: var(--t-ink-d);
+    --tile: var(--t-tile-d);
+    --eyebrow: var(--t-eyebrow-d);
+  }
+}
