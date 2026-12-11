@@ -6,6 +6,8 @@ The Warden Creations add-on site: a Grid of every add-on and a page for each one
 - **Direct links:** the build writes a real `addons/<slug>.html` for every add-on (see `vite.config.js`), so links straight to an add-on page return 200 on GitHub Pages and preview with that add-on's name, blurb, and banner.
 - **Content:** `src/data/addons.js` (every add-on, its page sections, colors, and download links) and `src/data/site.js` (the Grid's hero, About, contacts, and key moments). Adding an add-on is one entry in `addons.js`.
 - **Downloads:** each add-on's `downloads: { res, bhv }` fills the download bar under its title, which stays on screen: it waits at the bottom of the screen until you reach it, then pins under the header as you scroll. An add-on without them links to its MCPEDL or CurseForge page instead.
+- **Videos:** each add-on's `video: { id, title, poster }` is its YouTube video, played right on its page. Nothing loads from YouTube until you press play. Armor Trims has no video yet, so its page shows `cover` instead.
+- **Music (off for now):** waiting on a license for the track, so `music.enabled` in `src/data/site.js` is false and the MP3 is gitignored. When on, `lib/music.js` loops `public/audio/runaway.mp3` from the first click, tap, or key press (browsers block sound before that). It's turned down 15 dB, then scaled by the header's volume slider (50% to start, remembered between visits; the slider is curved, so 50% plays at 7% of that level). It pauses for videos and while the tab is hidden.
 - **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine.
 
 ## Structure
@@ -15,9 +17,10 @@ src/
   main.jsx              router setup
   App.jsx               layout: header, page, footer, scroll restoration
   pages/                Home (the Grid), AddonPage, NotFound
-  components/           tiles, cards, banners, header/footer, download bar, section blocks
+  components/           tiles, cards, banners, header/footer, volume control, download bar, video, section blocks
   hooks/useBannerFade   fades the add-on banner as you scroll
   lib/slides.js         page-slide direction
+  lib/music.js          looping background music and its volume
   data/                 all site content
   styles/               tokens, base, grid, add-on pages, transitions
 public/                 images, icons, favicon
@@ -50,7 +53,7 @@ python tools/check_layout.py shots
 
 `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup: in the repo's Settings → Pages, set Source to **GitHub Actions**.
 
-The site is served from `/warden-creations/`, set by `base` in `vite.config.js`. Change it if the repo is renamed, or to `/` for a custom domain. GitHub Pages has no fallback for app routes, so the build copies `index.html` to `404.html` and deep links like `/addons/simple-arsenal` still load.
+The site is served from `/warden-creations/`, set by `base` in `vite.config.js`. Change it if the repo is renamed, or to `/` for a custom domain. GitHub Pages has no fallback for app routes, so the build writes a real page for each add-on, plus `404.html` for unknown addresses.
 
 ## Credit
 

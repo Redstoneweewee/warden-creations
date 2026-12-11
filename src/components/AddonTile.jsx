@@ -2,7 +2,7 @@ import SlideLink from "./SlideLink";
 import { TileSlant } from "./Icon";
 import { themeVars } from "../lib/themeVars";
 
-// A featured add-on on the Grid's bento. size: "xl" (4×2), "tall" (2×2), or "third" (2×1).
+// A featured add-on on the Grid's bento. size: "half" (two per row) or "third" (three per row).
 export default function AddonTile({ addon, size, priority = false }) {
   return (
     <SlideLink className={`tile tile-${size} themed`} style={themeVars(addon)} to={`/addons/${addon.slug}`}>

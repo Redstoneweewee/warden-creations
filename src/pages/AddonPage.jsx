@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useParams } from "react-router";
 import AddonSection, { Stats } from "../components/AddonSections";
+import AddonVideo from "../components/AddonVideo";
 import SlideLink from "../components/SlideLink";
 import Icon from "../components/Icon";
 import DownloadBar from "../components/DownloadBar";
@@ -23,7 +24,6 @@ function Addon({ addon }) {
 
   const index = addons.indexOf(addon);
   const next = addons[(index + 1) % addons.length];
-  const showCover = addon.cover !== addon.banner;
 
   return (
     <div className="themed" style={themeVars(addon)}>
@@ -53,15 +53,9 @@ function Addon({ addon }) {
 
         <section className="cs-intro">
           <InstallSteps addon={addon} />
-          <dl className="meta">
-            {addon.meta.map(([dt, dd]) => (
-              <div key={dt}>
-                <dt>{dt}</dt>
-                <dd>{dd}</dd>
-              </div>
-            ))}
-          </dl>
-          {showCover && (
+          {addon.video ? (
+            <AddonVideo video={addon.video} />
+          ) : (
             <figure className="cover">
               <img src={addon.cover} alt={addon.coverAlt} width="1600" height="756" />
             </figure>

@@ -1,7 +1,8 @@
 import { useLocation } from "react-router";
 import SlideLink from "./SlideLink";
+import VolumeControl from "./VolumeControl";
 import { BackIcon, ExternalIcon, GridIcon, PlayIcon } from "./Icon";
-import { site } from "../data/site";
+import { music, site } from "../data/site";
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -20,7 +21,7 @@ export default function Header() {
           <span className="brand-name">{site.name}</span>
         </SlideLink>
         <nav className="view-toggle" aria-label="Site">
-          <SlideLink to="/" aria-current={home ? "page" : undefined}>
+          <SlideLink to="/" aria-current={home ? "page" : undefined} aria-label="All add-ons">
             <GridIcon />
             <span>Add-ons</span>
           </SlideLink>
@@ -29,6 +30,7 @@ export default function Header() {
             <span>YouTube</span>
             <ExternalIcon />
           </a>
+          {music.enabled && <VolumeControl />}
         </nav>
       </div>
     </header>

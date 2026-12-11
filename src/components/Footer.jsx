@@ -1,4 +1,4 @@
-import { site } from "../data/site";
+import { music, site } from "../data/site";
 
 export default function Footer() {
   return (
@@ -11,6 +11,12 @@ export default function Footer() {
           <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </span>
         <span>© {new Date().getFullYear()} Warden Creations</span>
+        {music.enabled && (
+          <span className="credit">
+            Music provided by {music.label}: {music.artists} - {music.title},{" "}
+            <a href={music.href} target="_blank" rel="noopener noreferrer">{music.href.replace("https://", "")}</a>
+          </span>
+        )}
         <span className="credit">
           Made by <a href={site.portfolio} target="_blank" rel="noopener noreferrer">Leifeng Chen</a>. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
         </span>

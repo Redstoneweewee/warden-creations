@@ -14,3 +14,6 @@ tools/build_images.py
 .idea
 .DS_Store
 .claude/settings.local.json
+
+# Background music: not licensed for the site yet (see `music` in src/data/site.js)
+public/audio/

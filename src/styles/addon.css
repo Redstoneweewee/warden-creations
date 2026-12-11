@@ -15,14 +15,28 @@
 .cs-hero { padding: 24px 0 8px; }
 .cs-intro { padding-bottom: 36px; }
 .cs-hero .lede { margin-top: 22px; max-width: 60ch; }
-.meta {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
-  margin: 40px 0 0; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-}
-.meta dt { font-size: 13.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
-.meta dd { margin: 0; font-size: 14.5px; line-height: 1.5; }
 .cover { margin: 40px 0 0; overflow: hidden; box-shadow: var(--shadow); background: var(--render-bg); }
 .cover img { width: 100%; }
+
+/* The add-on's YouTube video: thumbnail and play button, then the player in the same spot */
+.video { margin: 28px 0 0; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+.video-frame > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame button { padding: 0; background: none; cursor: pointer; }
+.video-frame button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.video-frame img { width: 100%; height: 100%; object-fit: cover; }
+.video-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: clamp(68px, 10vw, 104px); aspect-ratio: 4 / 3;
+  border: 2px solid #000; background: #e62117; color: #fff; box-shadow: var(--bevel-accent), 0 8px 30px rgba(0, 0, 0, .45);
+  transition: filter .15s ease;
+}
+.video-play svg { width: 46%; }
+.video-frame button:hover .video-play { filter: brightness(1.15); }
+.video-frame button:active .video-play { box-shadow: var(--bevel-pressed); }
+.video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-top: 12px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.video figcaption a { display: inline-flex; align-items: center; gap: 6px; flex: none; font-weight: 600; color: var(--text); }
+.video figcaption svg { width: 12px; height: 12px; }
 .link-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 .link-chips a { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; text-decoration: none; padding: 9px 16px 12px; }
 .link-chips svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
@@ -118,15 +132,13 @@ figure.fig figcaption { text-align: center; }
 .not-found .lede { margin: 18px auto 28px; }
 
 @media (max-width: 900px) {
-  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .cs-section { margin-top: 96px; }
   .cs-section .num { width: calc(100vw - 32px); gap: 14px; margin-bottom: 32px; font-size: 16px; }
-  .meta, .stats, .grid-2, .features { grid-template-columns: minmax(0, 1fr); }
-  .meta { gap: 18px; }
+  .stats, .grid-2, .features { grid-template-columns: minmax(0, 1fr); }
   .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .badge-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .badge-card img { width: 56px; height: 56px; }

@@ -15,6 +15,7 @@
 //
 // downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
 // (components/DownloadBar.jsx). Without them the bar points to the add-on's MCPEDL or CurseForge page.
+// video: { id, title, poster } is the add-on's YouTube video, played on its page. Without one the page shows `cover`.
 // cover is the key art (collection cards, add-on page); tile/tileFocus optionally override it on the bento.
 
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
@@ -25,7 +26,7 @@ const DL = "https://mcpedl.com/";
 export const addons = [
   {
     slug: "minecraft-fortify",
-    tile: img("fortify/cover-v3.webp"),
+    tile: img("fortify/tile.webp"),
     name: "Minecraft Fortify",
     eyebrow: "Equipment Overhaul · 10 Armor Sets",
     blurb: "Ten themed armor sets, each with a signature weapon, its own abilities, and new materials to find.",
@@ -40,12 +41,7 @@ export const addons = [
     },
     title: "Minecraft Fortify: ten armor sets, ten signature weapons",
     lede: "Fortify fixes Minecraft's flat gear progression. Every set has its own look, its own ability, and a weapon built around it, from a bow that summons orbs to a scythe that hits through armor.",
-    meta: [
-      ["Type", "Equipment overhaul"],
-      ["Updated", "September 2026"],
-      ["Downloads", "34K+ on CurseForge"],
-      ["Platform", "Minecraft Bedrock 1.21+"],
-    ],
+    video: { id: "6IMsv7a951Q", title: "BEST FREE 2026 Minecraft Bedrock Mod!! – Minecraft Fortify Reworked Download", poster: img("videos/minecraft-fortify.webp") },
     links: { curseforge: CF + "minecraft-fortify", mcpedl: DL + "minecraft-fortify/" },
     downloads: {
       res: "https://bstlar.com/2l/Fortify_Reworked_RES_v1.0.2",
@@ -169,7 +165,7 @@ export const addons = [
   {
     slug: "simple-arsenal",
     tile: img("arsenal/tile.webp"),
-    tileFocus: "50% 30%",
+    tileFocus: "50% 0%",
     name: "Simple Arsenal",
     eyebrow: "3D Guns · Headshots · 1200 RPM",
     blurb: "3D guns with headshots, recoil, smooth reloads, and full-auto fire up to 1200 RPM.",
@@ -184,12 +180,7 @@ export const addons = [
     },
     title: "Simple Arsenal: 3D guns that feel right in Minecraft",
     lede: "Real 3D models, headshots, recoil, and reloads that flow. Simple Arsenal is my most downloaded add-on by far, built so that firing a gun in Bedrock feels as good as it looks.",
-    meta: [
-      ["Type", "Weapons add-on"],
-      ["Updated", "June 2025"],
-      ["Downloads", "3.7M+ on CurseForge"],
-      ["Experiments", "None needed"],
-    ],
+    video: { id: "B-Euqbo0Tuk", title: "Simple Arsenal 3D Guns Addon NEW CRAFTING UPDATE", poster: img("videos/simple-arsenal.webp") },
     links: { curseforge: CF + "simple-arsenal", mcpedl: DL + "simple-arsenal/", github: "https://github.com/Redstoneweewee/Simple-Arsenal" },
     downloads: { res: "https://bstlar.com/2l/ArsenalRYT", bhv: "https://bstlar.com/2l/ArsenalBYT" },
     stats: [
@@ -288,12 +279,7 @@ export const addons = [
     },
     title: "Warden Equipment: gear made from the Deep Dark's boss",
     lede: "Beat the Warden and wear it. Warden armor lets you see in the dark and senses every mob around you, Echo tools outlast netherite, and the Echo Staff borrows the Warden's own sonic boom.",
-    meta: [
-      ["Type", "Armor, tools, and weapon"],
-      ["Updated", "April 2025"],
-      ["Downloads", "134K+ on CurseForge"],
-      ["Experiments", "None needed"],
-    ],
+    video: { id: "kiCVzq_sTIY", title: "WARDEN ARMOR & Echo Staff Mod/Addon!!", poster: img("videos/warden-equipment.webp") },
     links: { curseforge: CF + "warden-armor-echo-tools-and-staff-addon", mcpedl: DL + "warden-armor-echo-tools-and-staff-addon/" },
     stats: [
       { value: "25", label: "block radius pinged by the full-set echo" },
@@ -413,12 +399,6 @@ export const addons = [
     },
     title: "Armor Trims: make your armor look like yours",
     lede: "Explore, find a template, and trim your gear. Five trim patterns times nine materials across every armor type adds up to 1000 new looks, and it works alongside any other add-on.",
-    meta: [
-      ["Type", "Cosmetics add-on"],
-      ["Updated", "November 2023"],
-      ["Variants", "1000 armor looks"],
-      ["Compatibility", "Works with any add-on"],
-    ],
     links: { mcpedl: DL + "armor-trims-addon/" },
     stats: [
       { value: "1000", label: "armor variants" },
@@ -495,12 +475,7 @@ export const addons = [
     },
     title: "Copper Golem: a small friend that ages with your world",
     lede: "Build one from copper, and it's yours. Your golem follows you, sits when told, and defends you, while slowly oxidizing from shiny orange to green. Scrape it with an axe to turn back the clock.",
-    meta: [
-      ["Type", "Mob add-on"],
-      ["Updated", "October 2024"],
-      ["Stages", "4 oxidation looks"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "mk8_NSblNsc", title: "How to make Cute Copper Golems in Minecraft Bedrock", poster: img("videos/copper-golem.webp") },
     links: { mcpedl: DL + "copper-golem-addon-2/" },
     stats: [
       { value: "4", label: "oxidation stages" },
@@ -568,12 +543,7 @@ export const addons = [
     },
     title: "Gilded Netherite: the tier after netherite",
     lede: "Melt down Gilded Blackstone, fuse it with netherite, and upgrade your gear one more time. The new maces stun mobs and players, so the strongest gear also plays differently.",
-    meta: [
-      ["Type", "Armor, tools, and weapons"],
-      ["Updated", "October 2024"],
-      ["New", "Maces and enchantments"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "LmliC-8jt-U", title: "New GILDED NETHERITE TOOLS in Minecraft Bedrock!!!", poster: img("videos/gilded-netherite.webp") },
     links: { mcpedl: DL + "gilded-netherite-equipment-armor-tools-addon/" },
     stats: [
       { value: "+1", label: "tier above netherite" },
@@ -666,12 +636,7 @@ export const addons = [
     },
     title: "Glowing Obsidian: a dark tier that lights up",
     lede: "Obsidian is the toughest block you can mine, so why not wear it? Glowing Obsidian turns crying obsidian and redstone into a glowing armor set, tools, and a battleaxe that hits like a truck.",
-    meta: [
-      ["Type", "Armor, tools, and weapon"],
-      ["Updated", "March 2024"],
-      ["Signature", "Battleaxe"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "DD32g7lVY_s", title: "Glowing Obsidian Armor & Weapons: A New Creation", poster: img("videos/glowing-obsidian.webp") },
     links: { mcpedl: DL + "glowing-obsidian-armor-and-tools/" },
     stats: [
       { value: "1", label: "new shard to craft everything" },
@@ -739,12 +704,7 @@ export const addons = [
     },
     title: "Phantom Equipment: the armor you can't see",
     lede: "Phantom membranes finally do something cool. Wear the full set and you go invisible, armor and all, then reach out and hit with the Phantom Whip.",
-    meta: [
-      ["Type", "Armor, tools, and weapon"],
-      ["Updated", "February 2024"],
-      ["Signature", "Whip"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "NYxKpp7ONMQ", title: "New PHANTOM Armor & Tools Addon!!", poster: img("videos/phantom-equipment.webp") },
     links: { mcpedl: DL + "phantom-armor-tools-and-whip-addon/" },
     stats: [
       { value: "0%", label: "visible with the full set on" },
@@ -809,12 +769,7 @@ export const addons = [
     },
     title: "Amethyst Equipment: a use for every shard",
     lede: "Amethyst geodes are beautiful and mostly useless. This add-on turns the shards into a full armor set, tools, and a spear that keeps enemies at arm's length.",
-    meta: [
-      ["Type", "Armor, tools, and weapon"],
-      ["Updated", "February 2024"],
-      ["Signature", "Spear"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "kQg40uFl1EM", title: "AMETHYST TOOLS ADDON in Minecraft Bedrock!!", poster: img("videos/amethyst-equipment.webp") },
     links: { mcpedl: DL + "1-17-amethyst-equipment-armor-tools/" },
     stats: [
       { value: "9", label: "new items" },
@@ -878,12 +833,7 @@ export const addons = [
     },
     title: "Emerald Equipment: finally, a reason to trade",
     lede: "Requested by almost everyone. Emerald armor and tools sit between iron and diamond, and the dagger trades reach for speed, without the cheap speed buff other emerald add-ons hand out.",
-    meta: [
-      ["Type", "Armor, tools, and weapon"],
-      ["Updated", "February 2024"],
-      ["Signature", "Dagger"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "uSeUex9fLWA", title: "EMERALD TOOLS in Minecraft Bedrock!!", poster: img("videos/emerald-equipment.webp") },
     links: { mcpedl: DL + "emerald-tools-armor-tools-addon-1/" },
     stats: [
       { value: "#1", label: "most requested set" },
@@ -940,12 +890,7 @@ export const addons = [
     },
     title: "Copper Equipment: gear that weathers with you",
     lede: "The first tier you can craft, and the only one that changes over time. Copper gear oxidizes as you use it, from orange to teal, unless you wax it with honeycomb.",
-    meta: [
-      ["Type", "Armor, tools, and weapon"],
-      ["Updated", "February 2024"],
-      ["Signature", "Hammer"],
-      ["Compatibility", "Works with any add-on"],
-    ],
+    video: { id: "Rt5uDu_pkXI", title: "Minecraft Bedrock Copper Armor and Tools Oxidation!", poster: img("videos/copper-equipment.webp") },
     links: { mcpedl: DL + "copper-equipments-armor-tools-addon/" },
     stats: [
       { value: "4", label: "oxidation stages" },

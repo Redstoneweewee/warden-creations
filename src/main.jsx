@@ -6,6 +6,8 @@ import App from "./App";
 import Home from "./pages/Home";
 import AddonPage from "./pages/AddonPage";
 import NotFound from "./pages/NotFound";
+import { music } from "./data/site";
+import { startMusic } from "./lib/music";
 import { trackSlides } from "./lib/slides";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -30,6 +32,7 @@ const router = createBrowserRouter(
 
 // Before the app subscribes, so the slide direction is set before each view transition starts
 trackSlides(router);
+if (music.enabled) startMusic();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

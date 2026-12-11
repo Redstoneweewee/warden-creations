@@ -11,28 +11,21 @@ export const site = {
   portfolio: "https://redstoneweewee.github.io/",
 };
 
-// Two lines on desktop; phones let the words flow (styles/grid.css)
-export const heroLines = ["Add-ons that feel like", "they shipped with the game."];
+// The background music (lib/music.js), credited in the footer.
+// Off until Chillhop licenses the track for this site. To turn it on: set `enabled` to true and
+// remove public/audio/ from .gitignore so the MP3 ships with the site.
+export const music = {
+  enabled: false,
+  title: "Runaway",
+  artists: "Sarcastic Sounds, Beowülf, Mishaal Tamer",
+  label: "Chillhop Music",
+  href: "https://chll.to/056eb26f",
+};
+
+export const headline = "Download the best free addons here!";
 
 export const lede =
-  "Warden Creations makes Minecraft Bedrock add-ons: 3D guns with headshots, ten armor sets with their own abilities, and a staff that borrows the Warden's sonic boom. 11 releases, 3.8M+ downloads, and every update shaped by what players asked for.";
-
-export const numbers = [
-  { value: "3.8M+", label: "downloads across CurseForge and MCPEDL" },
-  { value: "11", label: "add-ons released since 2021" },
-  { value: "64.7K", label: "YouTube subscribers" },
-  { value: "6,000+", label: "players in the Discord community" },
-];
-
-export const madeWith = [
-  { icon: "blockbench", name: "Blockbench" },
-  { icon: "javascript", name: "JavaScript" },
-  { icon: "json", name: "JSON" },
-  { icon: "visualstudiocode", name: "VS Code" },
-  { icon: "canva", name: "Canva" },
-  { icon: "davinciresolve", name: "DaVinci Resolve" },
-  { icon: "obsstudio", name: "OBS Studio" },
-];
+  "I make Minecraft Bedrock add-ons: 3D guns with headshots, ten armor sets with their own abilities, and a staff that borrows the Warden's sonic boom. I've released 11 so far, with 3.8M+ downloads, and I shape every update around what players ask me for.";
 
 export const contacts = [
   { key: "youtube", icon: "youtube", title: "YouTube", detail: "@warden-creations · 64.7K subscribers", href: site.youtube, wide: true },

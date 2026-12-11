@@ -37,6 +37,18 @@ export function ExternalIcon() {
   );
 }
 
+// A speaker whose waves follow the level (0 to 1); a cross when it's silent
+export function VolumeIcon({ level }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
+      <path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor" strokeLinejoin="round" />
+      {level === 0 && <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" />}
+      {level > 0 && <path d="M16 9.5a4 4 0 0 1 0 5" />}
+      {level > 0.5 && <path d="M18.8 6.5a8.4 8.4 0 0 1 0 11" />}
+    </svg>
+  );
+}
+
 export function BackIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
