@@ -89,7 +89,9 @@
 /* Wide images: guns */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
 .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 14px 14px 16px; }
-.gallery img { width: 100%; aspect-ratio: 3 / 1; object-fit: contain; background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface)); }
+.gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface)); }
+/* Dark guns need a lighter backdrop than the rest of the dark theme */
+@media (prefers-color-scheme: dark) { .gallery img { background: color-mix(in srgb, var(--accent) 24%, #6b6b70); } }
 .gallery figcaption { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .gallery figcaption b { font-size: 15px; }
 .gallery figcaption span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
@@ -149,7 +151,10 @@ figure.fig figcaption { text-align: center; }
   .badge-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .badge-card img { width: 56px; height: 56px; }
   .renders { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
-  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery { gap: 10px; }
+  .gallery figure { padding: 8px 8px 12px; }
+  .gallery figcaption { flex-direction: column; gap: 2px; }
+  .gallery figcaption span { font-size: 11px; letter-spacing: .05em; }
   .meter-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .meter-row .meter { grid-column: 1 / -1; grid-row: 2; }
   .problem { font-size: 18px; padding: 20px; }

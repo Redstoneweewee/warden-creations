@@ -138,7 +138,7 @@ function Gallery({ items }) {
     <div className="gallery">
       {items.map((g) => (
         <figure key={g.img}>
-          <Img src={g.img} alt={g.name} width="900" height="300" />
+          <Img src={g.img} alt={g.name} />
           <figcaption>
             <b>{g.name}</b>
             <span>{g.note}</span>
