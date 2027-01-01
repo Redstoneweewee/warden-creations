@@ -13,7 +13,7 @@
   --accent-ink: #343c48;
   --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 8px 24px rgba(20, 20, 30, .07);
   --btn-mix: 82%; /* beveled buttons darken the accent in light mode for white text */
-  --shine: 38%; /* how white the download buttons' shine gets; low here so their white text stays readable */
+  --shine: 18%; /* how white the download buttons' shine gets; low here so their white text stays readable */
   --btn-ink: #ffffff;
   --btn-edge: #e9e7e1;
   --bevel-hi: rgba(255, 255, 255, .55);
@@ -43,7 +43,7 @@
     --accent-ink: #cfe2ff;
     --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .35);
     --btn-mix: 100%;
-    --shine: 80%;
+    --shine: 32%;
     --btn-ink: #111114;
     --btn-edge: #000000;
     --tile-ink: #ffffff;

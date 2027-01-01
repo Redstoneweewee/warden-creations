@@ -196,13 +196,13 @@ figure.fig figcaption { text-align: center; }
   box-shadow: var(--bevel-accent);
   transition: filter .15s ease, transform .15s ease;
 }
-/* A slanted shine crosses the buttons every 5 seconds, one after the other. It runs behind the text, so that stays
-   readable, and it rests out of sight (also for visitors who prefer reduced motion). */
+/* A flat slanted shine, one wide line and one thin, crosses the buttons every 5 seconds, one after the other.
+   It runs behind the text, and it rests out of sight (also for visitors who prefer reduced motion). */
 .dl-btn { position: relative; isolation: isolate; overflow: hidden; }
 .dl-btn::after {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; transform: translateX(-130%);
-  --glint: rgb(255 255 255 / var(--shine)); --soft-glint: color-mix(in srgb, var(--glint) 30%, transparent);
-  background: linear-gradient(110deg, transparent 32%, var(--soft-glint) 40%, var(--glint) 46% 54%, var(--soft-glint) 60%, transparent 68%);
+  --glint: rgb(255 255 255 / var(--shine));
+  background: linear-gradient(110deg, transparent 42%, var(--glint) 42% 52%, transparent 52% 55%, var(--glint) 55% 58%, transparent 58%);
   animation: dl-shine 5s ease-in-out 1.2s infinite;
 }
 .dl-btn + .dl-btn::after { animation-delay: 1.5s; }
