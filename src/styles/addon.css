@@ -265,9 +265,9 @@ figure.fig figcaption { text-align: center; }
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; transform: translateX(-130%);
   --glint: rgb(255 255 255 / var(--shine));
   background: linear-gradient(110deg, transparent 42%, var(--glint) 42% 52%, transparent 52% 55%, var(--glint) 55% 58%, transparent 58%);
-  animation: dl-shine 5s ease-in-out 1.2s infinite;
+  animation: dl-shine 5s ease-in-out .1s infinite;
 }
-.dl-btn + .dl-btn::after { animation-delay: 1.5s; }
+.dl-btn + .dl-btn::after { animation-delay: .35s; }
 @keyframes dl-shine { 0% { transform: translateX(-130%); } 26%, 100% { transform: translateX(130%); } }
 .dl-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .dl-btn:active { transform: translateY(1px); box-shadow: var(--bevel-pressed); filter: none; }
@@ -275,10 +275,10 @@ figure.fig figcaption { text-align: center; }
 .dl-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .dl-text b { font-size: 27px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
 .dl-text small { font-size: 14px; font-weight: 700; white-space: nowrap; }
-/* They pop in once, one after the other, when the page opens */
-.dl-btn { animation: dl-pop .55s cubic-bezier(.3, .7, .4, 1) .35s backwards; }
-.dl-btn + .dl-btn { animation-delay: .5s; }
-@keyframes dl-pop { 0% { opacity: 0; transform: scale(.6); } 45% { opacity: 1; transform: scale(1.1); } 72% { transform: scale(.97); } 100% { transform: none; } }
+/* They pop once, one after the other (so they never bump into each other) and as the shine crosses, when the page opens, and again from "Get it free" (components/Premium.jsx) */
+.dl-btn { animation: dl-pop .7s ease-in-out .4s; }
+.dl-btn + .dl-btn { animation-delay: .65s; }
+@keyframes dl-pop { 30% { transform: scale(1.09); } 65% { transform: scale(.985); } }
 
 /* ---------- Premium ---------- */
 /* Gold in both color schemes, so it stands out from the add-on's own color (components/Premium.jsx) */
@@ -297,6 +297,7 @@ figure.fig figcaption { text-align: center; }
 .packs { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
 .packs a { flex: 1 1 300px; max-width: 406px; transition: filter .15s ease, transform .15s ease; }
 .packs a:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.packs a:active { filter: none; transform: translateY(2px); }
 .packs img { display: block; width: 100%; height: auto; }
 
 /* Install steps under the download bar */
