@@ -4,6 +4,7 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { routes } from "./routes";
 import { music } from "./data/site";
+import { startAnalytics } from "./lib/analytics";
 import { startMusic } from "./lib/music";
 import { trackSlides } from "./lib/slides";
 import "./styles/tokens.css";
@@ -22,6 +23,7 @@ const router = createBrowserRouter(routes);
 // Before the app subscribes, so the slide direction is set before each view transition starts
 trackSlides(router);
 if (music.enabled) startMusic();
+startAnalytics();
 
 const root = document.getElementById("root");
 const app = (

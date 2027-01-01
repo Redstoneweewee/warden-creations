@@ -5,6 +5,7 @@ export const site = {
   name: "Warden Creations",
   alternateNames: ["Warden Mods", "wardenmods.com"],
   url: "https://wardenmods.com", // no slash at the end; canonical links, previews, and the sitemap use it
+  analyticsId: "G-FKDLQ00PVZ", // Google Analytics (lib/analytics.js); public by design. Remove it to turn analytics off
   logo: img("brand/logo.webp"),
   youtube: "https://www.youtube.com/@warden-creations",
   curseforge: "https://www.curseforge.com/members/warden_creations/projects",
