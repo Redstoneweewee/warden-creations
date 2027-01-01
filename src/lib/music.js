@@ -5,7 +5,7 @@
 
 const SRC = `${import.meta.env.BASE_URL}audio/runaway.mp3`;
 const STORAGE_KEY = "music-level";
-const DEFAULT_VOLUME = 0.5;
+export const DEFAULT_VOLUME = 0.5;
 
 // The track is mastered loud: turn it down 15 dB first, then apply the visitor's volume on top
 const TRIM = 10 ** (-15 / 20);

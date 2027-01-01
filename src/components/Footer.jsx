@@ -10,7 +10,8 @@ export default function Footer() {
           <a href={site.mcpedl} target="_blank" rel="noopener noreferrer">MCPEDL</a>
           <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </span>
-        <span>© {new Date().getFullYear()} Warden Creations</span>
+        {/* The built HTML carries the year of the build, which can trail the browser's */}
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Warden Creations</span>
         {music.enabled && (
           <span className="credit">
             Music provided by {music.label}: {music.artists} - {music.title},{" "}

@@ -15,7 +15,10 @@
 //
 // downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
 // (components/DownloadBar.jsx). Without them the bar points to the add-on's MCPEDL or CurseForge page.
-// video: { id, title, poster } is the add-on's YouTube video, played on its page. Without one the page shows `cover`.
+// video: { id, date, title, poster } is the add-on's YouTube video, played on its page. Without one the page shows `cover`.
+// seo: { title, description } is what search results and link previews show (about 60 and 155 characters at most).
+// Its preview image is public/img/og/<slug>.jpg, made by tools/build_og.py.
+// faq: [{ q, a }] are the add-on's own questions; components/Faq.jsx adds the ones every page shares.
 // cover is the key art (collection cards, add-on page); tile/tileFocus optionally override it on the bento.
 
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
@@ -39,9 +42,13 @@ export const addons = [
       light: { accent: "#b7791f", soft: "#fdf3d8", ink: "#6b4a0d", tile: "#fdf3d8", deep: "#2a2008" },
       dark: { accent: "#f6c453", soft: "#2b2109", ink: "#fde9b0", tile: "#241b07", eyebrow: "#ffd479" },
     },
+    seo: {
+      title: "Minecraft Fortify: 10 Armor Sets & Weapons Addon for Bedrock",
+      description: "Free Minecraft Bedrock addon with ten themed armor sets, each with its own ability and signature weapon, from the Nexus Bow to the Reaper Scythe.",
+    },
     title: "Minecraft Fortify: ten armor sets, ten signature weapons",
     lede: "Fortify fixes Minecraft's flat gear progression. Every set has its own look, its own ability, and a weapon built around it, from a bow that summons orbs to a scythe that hits through armor.",
-    video: { id: "6IMsv7a951Q", title: "BEST FREE 2026 Minecraft Bedrock Mod!! – Minecraft Fortify Reworked Download", poster: img("videos/minecraft-fortify.webp") },
+    video: { id: "6IMsv7a951Q", date: "2024-08-08T07:00:25-07:00", title: "BEST FREE 2026 Minecraft Bedrock Mod!! – Minecraft Fortify Reworked Download", poster: img("videos/minecraft-fortify.webp") },
     links: { curseforge: CF + "minecraft-fortify", mcpedl: DL + "minecraft-fortify/" },
     downloads: {
       res: "https://bstlar.com/2l/Fortify_Reworked_RES_v1.0.2",
@@ -51,6 +58,10 @@ export const addons = [
       { value: "10", label: "armor sets, each with a set bonus" },
       { value: "10", label: "signature weapons with first-person animations" },
       { value: "III", label: "levels of the new Ability Damage enchantment" },
+    ],
+    faq: [
+      { q: "What armor sets are in Minecraft Fortify?", a: "Ten: Nexus, Reaper, Aetherite, Warden, Phantom, Glowing Obsidian, Gilded Netherite, Copper, Amethyst, and Emerald. Each one has its own set bonus." },
+      { q: "Does Minecraft Fortify need experiments turned on?", a: "Yes. Turn on Custom Biomes and Beta APIs in your world's experiments, and add both packs." },
     ],
     sections: [
       {
@@ -178,15 +189,24 @@ export const addons = [
       light: { accent: "#c2410c", soft: "#ffedd5", ink: "#7c2d12", tile: "#ffedd5", deep: "#2a1308" },
       dark: { accent: "#fb923c", soft: "#2e1407", ink: "#fed7aa", tile: "#271107", eyebrow: "#ffa66b" },
     },
+    seo: {
+      title: "Simple Arsenal: 3D Guns Addon for Minecraft Bedrock",
+      description: "Free gun addon for Minecraft Bedrock: AK-47, AR-15, P90, RPG-7, and more in 3D, with headshots, recoil, and smooth reloads. No experimental toggles.",
+    },
     title: "Simple Arsenal: 3D guns that feel right in Minecraft",
     lede: "Real 3D models, headshots, recoil, and reloads that flow. Simple Arsenal is my most downloaded add-on by far, built so that firing a gun in Bedrock feels as good as it looks.",
-    video: { id: "B-Euqbo0Tuk", title: "Simple Arsenal 3D Guns Addon NEW CRAFTING UPDATE", poster: img("videos/simple-arsenal.webp") },
+    video: { id: "B-Euqbo0Tuk", date: "2025-04-18T04:00:26-07:00", title: "Simple Arsenal 3D Guns Addon NEW CRAFTING UPDATE", poster: img("videos/simple-arsenal.webp") },
     links: { curseforge: CF + "simple-arsenal", mcpedl: DL + "simple-arsenal/", github: "https://github.com/Redstoneweewee/Simple-Arsenal" },
     downloads: { res: "https://bstlar.com/2l/ArsenalRYT", bhv: "https://bstlar.com/2l/ArsenalBYT" },
     stats: [
       { value: "3.7M+", label: "downloads on CurseForge" },
       { value: "1200", label: "rounds per minute on the fastest full-auto" },
       { value: "0", label: "experimental toggles needed" },
+    ],
+    faq: [
+      { q: "What guns are in Simple Arsenal?", a: "The AK-47, AR-15, FAMAS, P90, UMP-45, MK13, Remington 870, Desert Eagle, Glock 18, Minigun, RPG-7, and Javelin." },
+      { q: "How do you craft guns in survival?", a: "Mine Aluminum from y=64 down and Titanium below y=0, then build each gun part by part." },
+      { q: "Does Simple Arsenal need experiments turned on?", a: "No. It works without any experimental toggles." },
     ],
     sections: [
       {
@@ -277,14 +297,23 @@ export const addons = [
       light: { accent: "#0e7490", soft: "#e0f7fa", ink: "#164e63", tile: "#e0f7fa", deep: "#06222b" },
       dark: { accent: "#22d3ee", soft: "#072a33", ink: "#cffafe", tile: "#06222b", eyebrow: "#5ee7f7" },
     },
+    seo: {
+      title: "Warden Armor, Echo Tools & Staff Addon for Minecraft Bedrock",
+      description: "Free Minecraft Bedrock addon: Warden armor with Night Vision that senses nearby mobs, Echo tools that outlast netherite, and a sonic boom staff.",
+    },
     title: "Warden Equipment: gear made from the Deep Dark's boss",
     lede: "Beat the Warden and wear it. Warden armor lets you see in the dark and senses every mob around you, Echo tools outlast netherite, and the Echo Staff borrows the Warden's own sonic boom.",
-    video: { id: "kiCVzq_sTIY", title: "WARDEN ARMOR & Echo Staff Mod/Addon!!", poster: img("videos/warden-equipment.webp") },
+    video: { id: "kiCVzq_sTIY", date: "2022-07-18T05:46:09-07:00", title: "WARDEN ARMOR & Echo Staff Mod/Addon!!", poster: img("videos/warden-equipment.webp") },
     links: { curseforge: CF + "warden-armor-echo-tools-and-staff-addon", mcpedl: DL + "warden-armor-echo-tools-and-staff-addon/" },
     stats: [
       { value: "25", label: "block radius pinged by the full-set echo" },
       { value: "3122", label: "durability on every Echo tool" },
       { value: "10", label: "magic damage per Echo Staff blast" },
+    ],
+    faq: [
+      { q: "What does Warden armor do?", a: "The full set gives you permanent Night Vision, blocks Darkness and Blindness, and outlines every mob within 25 blocks." },
+      { q: "How do you repair Warden armor?", a: "Use an anvil. A Warden Heart repairs it fully, an Echo Shard two thirds, and a Warden Tendril one third." },
+      { q: "How does the Echo Staff work?", a: "Right-click to charge and fire a sonic blast that goes through blocks without breaking them. It deals 10 magic damage to mobs and has a 10 second cooldown." },
     ],
     sections: [
       {
@@ -397,6 +426,10 @@ export const addons = [
       light: { accent: "#4f46e5", soft: "#eef0ff", ink: "#312e81", tile: "#eef0ff", deep: "#14133a" },
       dark: { accent: "#a5b4fc", soft: "#1a1b45", ink: "#e0e7ff", tile: "#16163a", eyebrow: "#b4c0ff" },
     },
+    seo: {
+      title: "Armor Trims Addon for Minecraft Bedrock: 1000 Variants",
+      description: "Free armor trims addon for Minecraft Bedrock. Find five trim templates in structures and combine them with nine materials for 1000 armor looks.",
+    },
     title: "Armor Trims: make your armor look like yours",
     lede: "Explore, find a template, and trim your gear. Five trim patterns times nine materials across every armor type adds up to 1000 new looks, and it works alongside any other add-on.",
     links: { mcpedl: DL + "armor-trims-addon/" },
@@ -404,6 +437,11 @@ export const addons = [
       { value: "1000", label: "armor variants" },
       { value: "5", label: "trim patterns to discover" },
       { value: "9", label: "trim materials, from copper to netherite" },
+    ],
+    faq: [
+      { q: "Where do you find the armor trim templates?", a: "Coast is in shipwrecks, Eye in strongholds, Snout in bastions, Spire in end cities, and Ward in ancient cities." },
+      { q: "How do you apply an armor trim?", a: "Craft a Trimming Table, then put in your armor, a template, and a material. The table shows the result before you commit." },
+      { q: "Does Armor Trims work with other add-ons?", a: "Yes, it works alongside any other add-on." },
     ],
     sections: [
       {
@@ -473,14 +511,23 @@ export const addons = [
       light: { accent: "#0f766e", soft: "#dcf5f0", ink: "#134e4a", tile: "#dcf5f0", deep: "#082623" },
       dark: { accent: "#2dd4bf", soft: "#08302b", ink: "#ccfbf1", tile: "#072622", eyebrow: "#5eead4" },
     },
+    seo: {
+      title: "Copper Golem Addon for Minecraft Bedrock: Build & Tame",
+      description: "Free copper golem addon for Minecraft Bedrock. Build a golem that follows, sits, and protects you, oxidizes over time, and shines again with an axe.",
+    },
     title: "Copper Golem: a small friend that ages with your world",
     lede: "Build one from copper, and it's yours. Your golem follows you, sits when told, and defends you, while slowly oxidizing from shiny orange to green. Scrape it with an axe to turn back the clock.",
-    video: { id: "mk8_NSblNsc", title: "How to make Cute Copper Golems in Minecraft Bedrock", poster: img("videos/copper-golem.webp") },
+    video: { id: "mk8_NSblNsc", date: "2021-11-09T22:53:13-08:00", title: "How to make Cute Copper Golems in Minecraft Bedrock", poster: img("videos/copper-golem.webp") },
     links: { mcpedl: DL + "copper-golem-addon-2/" },
     stats: [
       { value: "4", label: "oxidation stages" },
       { value: "3", label: "commands: follow, sit, and protect" },
       { value: "1", label: "axe swing to scrape off the rust" },
+    ],
+    faq: [
+      { q: "How do you make a copper golem?", a: "Build one from copper blocks and a lightning rod. It bonds with you as soon as it's built." },
+      { q: "How do you make an oxidized copper golem shiny again?", a: "Use an axe on it. Each use scrapes off one stage of oxidation, just like a copper block." },
+      { q: "What can the copper golem do?", a: "It follows you, sits when told, and fights the mobs that come after you." },
     ],
     sections: [
       {
@@ -541,14 +588,23 @@ export const addons = [
       light: { accent: "#a16207", soft: "#fef6d8", ink: "#6b3f05", tile: "#fef6d8", deep: "#1f1806" },
       dark: { accent: "#facc15", soft: "#2a2206", ink: "#fef08a", tile: "#1f1a07", eyebrow: "#fde047" },
     },
+    seo: {
+      title: "Gilded Netherite Armor & Maces Addon for Minecraft Bedrock",
+      description: "Free Minecraft Bedrock addon that adds a tier above netherite: gilded armor and tools made from Gilded Blackstone, plus maces that stun.",
+    },
     title: "Gilded Netherite: the tier after netherite",
     lede: "Melt down Gilded Blackstone, fuse it with netherite, and upgrade your gear one more time. The new maces stun mobs and players, so the strongest gear also plays differently.",
-    video: { id: "LmliC-8jt-U", title: "New GILDED NETHERITE TOOLS in Minecraft Bedrock!!!", poster: img("videos/gilded-netherite.webp") },
+    video: { id: "LmliC-8jt-U", date: "2021-07-01T15:55:38-07:00", title: "New GILDED NETHERITE TOOLS in Minecraft Bedrock!!!", poster: img("videos/gilded-netherite.webp") },
     links: { mcpedl: DL + "gilded-netherite-equipment-armor-tools-addon/" },
     stats: [
       { value: "+1", label: "tier above netherite" },
       { value: "3", label: "maces: diamond, netherite, gilded" },
       { value: "2", label: "ways to craft the gilded ingot" },
+    ],
+    faq: [
+      { q: "How do you make gilded netherite?", a: "Smelt Gilded Blackstone into Melted Gilded Blackstone, combine it with netherite, and upgrade your gear at a smithing table." },
+      { q: "Is gilded netherite better than netherite?", a: "Yes. It's one tier above, and every piece beats its netherite version." },
+      { q: "What do the maces do?", a: "They stun mobs and players. The diamond mace has the shortest stun and the gilded mace the longest." },
     ],
     sections: [
       {
@@ -634,14 +690,22 @@ export const addons = [
       light: { accent: "#a21caf", soft: "#fbe8fd", ink: "#6b0f73", tile: "#fbe8fd", deep: "#230a26" },
       dark: { accent: "#e879f9", soft: "#2e0a33", ink: "#fae8ff", tile: "#240828", eyebrow: "#f0a2fb" },
     },
+    seo: {
+      title: "Glowing Obsidian Armor & Tools Addon for Minecraft Bedrock",
+      description: "Free obsidian armor addon for Minecraft Bedrock: a glowing armor set, tools, and a shield-breaking battleaxe made from crying obsidian and redstone.",
+    },
     title: "Glowing Obsidian: a dark tier that lights up",
     lede: "Obsidian is the toughest block you can mine, so why not wear it? Glowing Obsidian turns crying obsidian and redstone into a glowing armor set, tools, and a battleaxe that hits like a truck.",
-    video: { id: "DD32g7lVY_s", title: "Glowing Obsidian Armor & Weapons: A New Creation", poster: img("videos/glowing-obsidian.webp") },
+    video: { id: "DD32g7lVY_s", date: "2022-01-19T19:07:20-08:00", title: "Glowing Obsidian Armor & Weapons: A New Creation", poster: img("videos/glowing-obsidian.webp") },
     links: { mcpedl: DL + "glowing-obsidian-armor-and-tools/" },
     stats: [
       { value: "1", label: "new shard to craft everything" },
       { value: "8", label: "pieces of gear" },
       { value: "3", label: "vanilla blocks put to use: obsidian, crying obsidian, redstone" },
+    ],
+    faq: [
+      { q: "How do you craft Glowing Obsidian armor?", a: "Combine obsidian, crying obsidian, and redstone into a Glowing Obsidian Shard, then craft the set like any other armor." },
+      { q: "What is the battleaxe good for?", a: "One big hit at a time. It swings slowly, and a well-timed hit breaks through shields." },
     ],
     sections: [
       {
@@ -702,14 +766,23 @@ export const addons = [
       light: { accent: "#475569", soft: "#eef1f5", ink: "#1e293b", tile: "#eef1f5", deep: "#151a22" },
       dark: { accent: "#cbd5e1", soft: "#1c222b", ink: "#f1f5f9", tile: "#171c24", eyebrow: "#dbe3ee" },
     },
+    seo: {
+      title: "Phantom Armor & Whip Addon for Minecraft Bedrock",
+      description: "Free Minecraft Bedrock addon: Phantom armor that turns you fully invisible, armor included, plus phantom tools and a whip with extra reach.",
+    },
     title: "Phantom Equipment: the armor you can't see",
     lede: "Phantom membranes finally do something cool. Wear the full set and you go invisible, armor and all, then reach out and hit with the Phantom Whip.",
-    video: { id: "NYxKpp7ONMQ", title: "New PHANTOM Armor & Tools Addon!!", poster: img("videos/phantom-equipment.webp") },
+    video: { id: "NYxKpp7ONMQ", date: "2022-08-04T05:55:25-07:00", title: "New PHANTOM Armor & Tools Addon!!", poster: img("videos/phantom-equipment.webp") },
     links: { mcpedl: DL + "phantom-armor-tools-and-whip-addon/" },
     stats: [
       { value: "0%", label: "visible with the full set on" },
       { value: "3", label: "ways to repair it" },
       { value: "1", label: "whip with extra reach" },
+    ],
+    faq: [
+      { q: "Does Phantom armor make you invisible?", a: "Yes. Wear the full set and you go invisible. Unlike with a potion, your armor disappears too." },
+      { q: "How do you craft Phantom armor?", a: "Weave phantom membranes into Phantom Cloth, then craft the gear from the cloth." },
+      { q: "How do you repair Phantom armor?", a: "With phantom membranes, Phantom Cloth, or bones." },
     ],
     sections: [
       {
@@ -767,14 +840,22 @@ export const addons = [
       light: { accent: "#7e22ce", soft: "#f3e8ff", ink: "#4c1d95", tile: "#f3e8ff", deep: "#1e0d33" },
       dark: { accent: "#c084fc", soft: "#2a1145", ink: "#f3e8ff", tile: "#200c38", eyebrow: "#d4a5ff" },
     },
+    seo: {
+      title: "Amethyst Armor, Tools & Spear Addon for Minecraft Bedrock",
+      description: "Free amethyst addon for Minecraft Bedrock: a full armor set, tools, and a long-reach spear, all crafted from plain amethyst shards.",
+    },
     title: "Amethyst Equipment: a use for every shard",
     lede: "Amethyst geodes are beautiful and mostly useless. This add-on turns the shards into a full armor set, tools, and a spear that keeps enemies at arm's length.",
-    video: { id: "kQg40uFl1EM", title: "AMETHYST TOOLS ADDON in Minecraft Bedrock!!", poster: img("videos/amethyst-equipment.webp") },
+    video: { id: "kQg40uFl1EM", date: "2021-06-21T10:58:08-07:00", title: "AMETHYST TOOLS ADDON in Minecraft Bedrock!!", poster: img("videos/amethyst-equipment.webp") },
     links: { mcpedl: DL + "1-17-amethyst-equipment-armor-tools/" },
     stats: [
       { value: "9", label: "new items" },
       { value: "1", label: "spear that out-reaches every sword" },
       { value: "0", label: "vanilla files replaced" },
+    ],
+    faq: [
+      { q: "How do you craft amethyst armor?", a: "From plain amethyst shards. A single geode can give you enough for a full kit." },
+      { q: "What does the amethyst spear do?", a: "It hits from further away than any sword, so you can reach mobs before they reach you." },
     ],
     sections: [
       {
@@ -831,14 +912,22 @@ export const addons = [
       light: { accent: "#047857", soft: "#e3f8ef", ink: "#064e3b", tile: "#e3f8ef", deep: "#07261a" },
       dark: { accent: "#34d399", soft: "#092a1d", ink: "#d1fae5", tile: "#07261a", eyebrow: "#5eeab0" },
     },
+    seo: {
+      title: "Emerald Armor, Tools & Dagger Addon for Minecraft Bedrock",
+      description: "Free emerald addon for Minecraft Bedrock: emerald armor and tools balanced between iron and diamond, plus a fast dagger. No cheap speed buffs.",
+    },
     title: "Emerald Equipment: finally, a reason to trade",
     lede: "Requested by almost everyone. Emerald armor and tools sit between iron and diamond, and the dagger trades reach for speed, without the cheap speed buff other emerald add-ons hand out.",
-    video: { id: "uSeUex9fLWA", title: "EMERALD TOOLS in Minecraft Bedrock!!", poster: img("videos/emerald-equipment.webp") },
+    video: { id: "uSeUex9fLWA", date: "2021-07-21T07:06:42-07:00", title: "EMERALD TOOLS in Minecraft Bedrock!!", poster: img("videos/emerald-equipment.webp") },
     links: { mcpedl: DL + "emerald-tools-armor-tools-addon-1/" },
     stats: [
       { value: "#1", label: "most requested set" },
       { value: "9", label: "new items" },
       { value: "0", label: "free speed buffs" },
+    ],
+    faq: [
+      { q: "How strong is emerald armor?", a: "Emerald armor and tools sit between iron and diamond." },
+      { q: "What does the emerald dagger do?", a: "It trades reach for speed: shorter range than a sword, with faster strikes." },
     ],
     sections: [
       {
@@ -888,14 +977,22 @@ export const addons = [
       light: { accent: "#c2410c", soft: "#fdeee4", ink: "#7c2d12", tile: "#fdeee4", deep: "#2a1308" },
       dark: { accent: "#fb923c", soft: "#2b1408", ink: "#ffedd5", tile: "#261107", eyebrow: "#ffab70" },
     },
+    seo: {
+      title: "Copper Armor, Tools & Hammer Addon for Minecraft Bedrock",
+      description: "Free copper addon for Minecraft Bedrock: copper armor, tools, and a hammer that oxidize as you use them, unless you wax them with honeycomb.",
+    },
     title: "Copper Equipment: gear that weathers with you",
     lede: "The first tier you can craft, and the only one that changes over time. Copper gear oxidizes as you use it, from orange to teal, unless you wax it with honeycomb.",
-    video: { id: "Rt5uDu_pkXI", title: "Minecraft Bedrock Copper Armor and Tools Oxidation!", poster: img("videos/copper-equipment.webp") },
+    video: { id: "Rt5uDu_pkXI", date: "2021-10-13T07:08:23-07:00", title: "Minecraft Bedrock Copper Armor and Tools Oxidation!", poster: img("videos/copper-equipment.webp") },
     links: { mcpedl: DL + "copper-equipments-armor-tools-addon/" },
     stats: [
       { value: "4", label: "oxidation stages" },
       { value: "10", label: "new items" },
       { value: "1", label: "honeycomb to keep it shiny" },
+    ],
+    faq: [
+      { q: "How do you stop copper tools and armor from oxidizing?", a: "Rub them with honeycomb. The wax locks in the look they have at that moment." },
+      { q: "How strong is copper gear?", a: "It's an early tier between stone and iron, made from smelted raw copper." },
     ],
     sections: [
       {

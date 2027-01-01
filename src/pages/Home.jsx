@@ -2,8 +2,10 @@ import AddonTile from "../components/AddonTile";
 import CollectionCard from "../components/CollectionCard";
 import MomentBanner from "../components/MomentBanner";
 import Icon from "../components/Icon";
+import Seo from "../components/Seo";
 import { featured, collection } from "../data/addons";
-import { contacts, headline, lede, moments, site } from "../data/site";
+import { contacts, headline, lede, moments, seo, site } from "../data/site";
+import { homeSchema } from "../lib/schema";
 
 // Bento sizes for the five featured add-ons, in order: two halves, then a row of three.
 const SIZES = ["half", "half", "third", "third", "third"];
@@ -11,7 +13,7 @@ const SIZES = ["half", "half", "third", "third", "third"];
 export default function Home() {
   return (
     <main id="main">
-      <title>Warden Creations · Minecraft Bedrock Add-ons</title>
+      <Seo {...seo} path="/" data={homeSchema()} />
       <section className="wrap classic-hero">
         <h1 className="hero-title">{headline}</h1>
         <p className="lede">{lede}</p>
@@ -19,7 +21,7 @@ export default function Home() {
 
       <section className="wrap" id="addons" aria-labelledby="addons-title">
         <div className="section-head">
-          <h2 className="h2" id="addons-title">Featured add-ons</h2>
+          <h2 className="h2" id="addons-title">Featured Bedrock add-ons</h2>
         </div>
         <div className="bento">
           {featured.map((addon, i) => (
@@ -30,8 +32,8 @@ export default function Home() {
 
       <section className="wrap" id="collection" aria-labelledby="collection-title">
         <div className="section-head">
-          <h2 className="h2" id="collection-title">The equipment collection</h2>
-          <p>Standalone armor and tool sets, each compatible with any other add-on</p>
+          <h2 className="h2" id="collection-title">Armor and tool add-ons</h2>
+          <p>The equipment collection: standalone sets, each compatible with any other add-on</p>
         </div>
         <div className="proof-grid">
           {collection.map((addon) => (

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:4173/warden-creations"
+BASE = "http://localhost:4173"
 SLUGS = ["minecraft-fortify", "simple-arsenal", "warden-equipment", "armor-trims", "copper-golem", "gilded-netherite",
          "glowing-obsidian", "phantom-equipment", "amethyst-equipment", "emerald-equipment", "copper-equipment"]
 VIEWPORTS = {"phone": (375, 812), "tablet": (768, 1024), "desktop": (1366, 900)}

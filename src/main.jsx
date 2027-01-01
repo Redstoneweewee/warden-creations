@@ -1,11 +1,8 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
-import App from "./App";
-import Home from "./pages/Home";
-import AddonPage from "./pages/AddonPage";
-import NotFound from "./pages/NotFound";
+import { routes } from "./routes";
 import { music } from "./data/site";
 import { startMusic } from "./lib/music";
 import { trackSlides } from "./lib/slides";
@@ -15,27 +12,23 @@ import "./styles/grid.css";
 import "./styles/addon.css";
 import "./styles/transitions.css";
 
-const router = createBrowserRouter(
-  [
-    {
-      element: <App />,
-      children: [
-        { index: true, element: <Home /> },
-        { path: "addons/:slug", element: <AddonPage /> },
-        { path: "*", element: <NotFound /> },
-      ],
-    },
-  ],
-  // Served from /<repo>/ on GitHub Pages (vite.config.js `base`)
-  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
-);
+// Other spellings of a page's address (/index.html, /addons/x.html, /addons/x/) become the real one
+const { pathname, search, hash } = window.location;
+const clean = pathname.replace(/(\/index)?\.html$/, "").replace(/\/+$/, "") || "/";
+if (clean !== pathname) window.history.replaceState(window.history.state, "", clean + search + hash);
+
+const router = createBrowserRouter(routes);
 
 // Before the app subscribes, so the slide direction is set before each view transition starts
 trackSlides(router);
 if (music.enabled) startMusic();
 
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 );
+// Built pages arrive with their HTML already in place; the dev server and 404.html start empty
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

@@ -3,74 +3,46 @@ import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { createServer, defineConfig } from "vite";
 
-// GitHub Pages serves this repo from /warden-creations/. Change `base` (and `origin` for a custom
-// domain) if the repo is renamed or moved; on a custom domain `base` is "/".
-const base = "/warden-creations/";
-const origin = "https://redstoneweewee.github.io";
-
-const escape = (text) =>
-  String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-// Fills a page's title and link-preview tags (description, og:*, twitter:*). Images and URLs are
-// made absolute, since link previews (Discord, X, iMessage) ignore relative ones.
-function withMeta(html, { title, description, image, path }) {
-  const set = (pattern, value) => {
-    if (!pattern.test(html)) throw new Error(`index.html is missing ${pattern}`);
-    html = html.replace(pattern, (_, before, after) => `${before}${escape(value)}${after}`);
-  };
-  set(/(<title>)[^<]*(<\/title>)/, title);
-  set(/(<meta name="description" content=")[^"]*(")/, description);
-  set(/(<meta property="og:title" content=")[^"]*(")/, title);
-  set(/(<meta property="og:description" content=")[^"]*(")/, description);
-  set(/(<meta property="og:image" content=")[^"]*(")/, origin + image);
-  set(/(<meta property="og:url" content=")[^"]*(")/, origin + base + path);
-  set(/(<link rel="canonical" href=")[^"]*(")/, origin + base + path);
-  return html;
-}
-
-// GitHub Pages only serves files that exist. Without this, /addons/simple-arsenal would come back
-// as 404.html (the app still loads, but with a 404 status that crawlers and link checkers reject).
-// So every add-on gets a real page, addons/<slug>.html (Pages serves it at /addons/<slug>), each
-// with that add-on's own title and link preview. 404.html stays as the fallback for unknown paths.
-const prerenderRoutes = {
-  name: "prerender-routes",
+// Writes every page as finished HTML: its text, title, link preview, and search data are in the file
+// itself, so search engines and link previews don't have to run the app to see them. The app then
+// takes over the same HTML in the browser (src/main.jsx).
+//
+// The home page is index.html and each add-on is addons/<slug>.html, which GitHub Pages serves at
+// /addons/<slug>. 404.html stays empty and lets the app show its not-found page for unknown addresses.
+// Also writes sitemap.xml and robots.txt. The site's address is `site.url` in src/data/site.js.
+const prerender = {
+  name: "prerender",
   apply: "build",
   async closeBundle() {
     const dist = resolve(import.meta.dirname, "dist");
-    // The add-on data reads import.meta.env, so load it through Vite rather than plain Node
-    const vite = await createServer({ configFile: false, base, logLevel: "silent", appType: "custom", server: { middlewareMode: true } });
+    const write = (file, text) => writeFileSync(resolve(dist, file), text);
+    const vite = await createServer({
+      configFile: false, logLevel: "error", appType: "custom", server: { middlewareMode: true }, esbuild: { jsx: "automatic" },
+    });
     try {
-      const { addons } = await vite.ssrLoadModule("/src/data/addons.js");
+      const { render, addons, site } = await vite.ssrLoadModule("/src/entry-server.jsx");
       const template = readFileSync(resolve(dist, "index.html"), "utf8");
-      const home = template.match(/<title>([^<]*)<\/title>/)[1];
-      const homeImage = template.match(/<meta property="og:image" content="([^"]*)"/)[1];
+      const fill = (html, mark, text) => {
+        if (!html.includes(mark)) throw new Error(`index.html is missing ${mark}`);
+        return html.replace(mark, () => text);
+      };
+      const page = async (path, file) => {
+        const { head, body } = await render(path);
+        write(file, fill(fill(template, "<!--page-head-->", head), "<!--page-body-->", body));
+      };
 
-      const homeHtml = withMeta(template, {
-        title: home,
-        description: template.match(/<meta name="description" content="([^"]*)"/)[1],
-        image: homeImage,
-        path: "",
-      });
-      writeFileSync(resolve(dist, "index.html"), homeHtml);
-      writeFileSync(resolve(dist, "404.html"), homeHtml);
-
+      write("404.html", fill(fill(template, "<!--page-head-->", ""), "<!--page-body-->", ""));
+      await page("/", "index.html");
       mkdirSync(resolve(dist, "addons"), { recursive: true });
-      for (const addon of addons) {
-        const html = withMeta(template, {
-          title: `${addon.name} · Warden Creations`,
-          description: addon.blurb,
-          image: addon.banner,
-          path: `addons/${addon.slug}`,
-        });
-        writeFileSync(resolve(dist, "addons", `${addon.slug}.html`), html);
-      }
+      for (const { slug } of addons) await page(`/addons/${slug}`, `addons/${slug}.html`);
+
+      const urls = ["/", ...addons.map((a) => `/addons/${a.slug}`)].map((path) => `  <url><loc>${site.url}${path}</loc></url>`);
+      write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+      write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
     } finally {
       await vite.close();
     }
   },
 };
 
-export default defineConfig({
-  base,
-  plugins: [react(), prerenderRoutes],
-});
+export default defineConfig({ plugins: [react(), prerender] });

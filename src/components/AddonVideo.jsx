@@ -46,7 +46,8 @@ export default function AddonVideo({ video }) {
     };
   }, [playing, key]);
 
-  const params = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, origin: window.location.origin });
+  // Only once playing: there's no window when the build renders the page
+  const params = playing && new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, origin: window.location.origin });
 
   return (
     <figure className="video">
@@ -59,7 +60,7 @@ export default function AddonVideo({ video }) {
           />
         ) : (
           <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}`}>
-            <img src={video.poster} alt="" width="1280" height="720" />
+            <img src={video.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
             <span className="video-play" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
             </span>

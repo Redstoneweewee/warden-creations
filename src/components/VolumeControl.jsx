@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { getVolume, setVolume, subscribeVolume } from "../lib/music";
+import { DEFAULT_VOLUME, getVolume, setVolume, subscribeVolume } from "../lib/music";
 import { VolumeIcon } from "./Icon";
 
 // The header's music button: opens a small panel with a mute button and a volume slider.
 export default function VolumeControl() {
-  const volume = useSyncExternalStore(subscribeVolume, getVolume);
+  const volume = useSyncExternalStore(subscribeVolume, getVolume, () => DEFAULT_VOLUME);
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);

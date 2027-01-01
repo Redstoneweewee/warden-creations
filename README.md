@@ -1,10 +1,12 @@
 # Warden Creations · Minecraft Bedrock Add-ons
 
-The Warden Creations add-on site: a Grid of every add-on and a page for each one. It's built from the grid view of my portfolio ([Redstoneweewee.github.io](https://redstoneweewee.github.io/work.html)) with the same styles, layout, and page slides, ported to React.
+The Warden Creations add-on site, live at [wardenmods.com](https://wardenmods.com): a Grid of every add-on and a page for each one. It's built from the grid view of my portfolio ([Redstoneweewee.github.io](https://redstoneweewee.github.io/work.html)) with the same styles, layout, and page slides, ported to React.
 
 - **Stack:** React 19, React Router 7, Vite 6. Plain CSS, no UI framework.
-- **Direct links:** the build writes a real `addons/<slug>.html` for every add-on (see `vite.config.js`), so links straight to an add-on page return 200 on GitHub Pages and preview with that add-on's name, blurb, and banner.
-- **Content:** `src/data/addons.js` (every add-on, its page sections, colors, and download links) and `src/data/site.js` (the Grid's hero, About, contacts, and key moments). Adding an add-on is one entry in `addons.js`.
+- **Prerendered:** the build writes every page as finished HTML (`index.html` and `addons/<slug>.html`, see `vite.config.js`), so search engines and link previews get all its text and tags without running JavaScript. React then takes over the same HTML in the browser.
+- **SEO:** each page's title, description, canonical link, preview image, and schema.org data come from `components/Seo.jsx` and `lib/schema.js`. The text is `seo` in `data/site.js` (the Grid) and in each add-on. The build also writes `sitemap.xml` and `robots.txt`. Preview images are JPGs in `public/img/og/`, made by `tools/build_og.py`.
+- **FAQ:** each add-on page ends with its own `faq` plus three shared questions (`components/Faq.jsx`).
+- **Content:** `src/data/addons.js` (every add-on, its page sections, colors, and download links) and `src/data/site.js` (the Grid's hero, About, contacts, and key moments). Adding an add-on is one entry in `addons.js` and one line in `tools/build_og.py`.
 - **Downloads:** each add-on's `downloads: { res, bhv }` fills the download bar under its title, which stays on screen: it waits at the bottom of the screen until you reach it, then pins under the header as you scroll. An add-on without them links to its MCPEDL or CurseForge page instead.
 - **Videos:** each add-on's `video: { id, title, poster }` is its YouTube video, played right on its page. Nothing loads from YouTube until you press play. Armor Trims has no video yet, so its page shows `cover` instead.
 - **Music (off for now):** waiting on a license for the track, so `music.enabled` in `src/data/site.js` is false and the MP3 is gitignored. When on, `lib/music.js` loops `public/audio/runaway.mp3` from the first click, tap, or key press (browsers block sound before that). It's turned down 15 dB, then scaled by the header's volume slider (50% to start, remembered between visits; the slider is curved, so 50% plays at 7% of that level). It pauses for videos and while the tab is hidden.
@@ -14,7 +16,9 @@ The Warden Creations add-on site: a Grid of every add-on and a page for each one
 
 ```
 src/
-  main.jsx              router setup
+  main.jsx              starts the app in the browser
+  entry-server.jsx      renders a page to HTML for the build
+  routes.jsx            the pages and their addresses
   App.jsx               layout: header, page, footer, scroll restoration
   pages/                Home (the Grid), AddonPage, NotFound
   components/           tiles, cards, banners, header/footer, volume control, download bar, video, section blocks
@@ -24,6 +28,7 @@ src/
   data/                 all site content
   styles/               tokens, base, grid, add-on pages, transitions
 public/                 images, icons, favicon
+tools/build_og.py       link-preview images
 tools/check_layout.py   responsive check: screenshots every page on phone, tablet, and desktop
 ```
 
@@ -35,9 +40,9 @@ Same motion as the portfolio. The pages form one row: the Grid, then the add-ons
 
 ```
 npm install
-npm run dev        # http://localhost:5173/warden-creations/
+npm run dev        # http://localhost:5173/
 npm run build      # production build in dist/
-npm run preview    # serve the build at http://localhost:4173/warden-creations/
+npm run preview    # serve the build at http://localhost:4173/
 npm run lint
 ```
 
@@ -53,7 +58,7 @@ python tools/check_layout.py shots
 
 `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup: in the repo's Settings → Pages, set Source to **GitHub Actions**.
 
-The site is served from `/warden-creations/`, set by `base` in `vite.config.js`. Change it if the repo is renamed, or to `/` for a custom domain. GitHub Pages has no fallback for app routes, so the build writes a real page for each add-on, plus `404.html` for unknown addresses.
+The site lives at wardenmods.com, set as the custom domain in Settings → Pages (with this kind of deploy, a `CNAME` file does nothing). The domain's DNS is at Cloudflare, with the records set to **DNS only** so GitHub can issue the HTTPS certificate. The old address, redstoneweewee.github.io/warden-creations, redirects there. If the domain ever changes, update `site.url` in `src/data/site.js` too.
 
 ## Credit
 

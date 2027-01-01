@@ -1,8 +1,10 @@
-// Site-wide copy and links: the Grid's hero, About, contact cards, and key moments.
+// Site-wide copy and links: the address, the Grid's search result, hero, About, contact cards, and key moments.
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
 
 export const site = {
   name: "Warden Creations",
+  alternateNames: ["Warden Mods", "wardenmods.com"],
+  url: "https://wardenmods.com", // no slash at the end; canonical links, previews, and the sitemap use it
   logo: img("brand/logo.webp"),
   youtube: "https://www.youtube.com/@warden-creations",
   curseforge: "https://www.curseforge.com/members/warden_creations/projects",
@@ -22,7 +24,15 @@ export const music = {
   href: "https://chll.to/056eb26f",
 };
 
-export const headline = "Download the best free addons here!";
+// What search results and link previews show for the Grid
+export const seo = {
+  title: "Free Minecraft Bedrock Addons & Mods | Warden Creations",
+  description: "Free Minecraft Bedrock addons by Warden Creations: 3D guns, ten armor sets, Warden gear, copper golems, and more. 11 addons with 3.8M+ downloads.",
+  image: img("og/home.jpg"),
+  imageAlt: "Minecraft Fortify title over four armored fighters in themed arenas",
+};
+
+export const headline = "Download the best free Minecraft Bedrock addons here!";
 
 export const lede =
   "I make Minecraft Bedrock add-ons: 3D guns with headshots, ten armor sets with their own abilities, and a staff that borrows the Warden's sonic boom. I've released 11 so far, with 3.8M+ downloads, and I shape every update around what players ask me for.";

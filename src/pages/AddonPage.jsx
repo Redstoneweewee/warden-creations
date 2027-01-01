@@ -5,7 +5,10 @@ import AddonVideo from "../components/AddonVideo";
 import SlideLink from "../components/SlideLink";
 import Icon from "../components/Icon";
 import DownloadBar from "../components/DownloadBar";
+import Faq from "../components/Faq";
+import Seo from "../components/Seo";
 import useBannerFade from "../hooks/useBannerFade";
+import { addonPath, addonSchema } from "../lib/schema";
 import { themeVars } from "../lib/themeVars";
 import { addons, addonBySlug } from "../data/addons";
 import NotFound from "./NotFound";
@@ -27,8 +30,10 @@ function Addon({ addon }) {
 
   return (
     <div className="themed" style={themeVars(addon)}>
-      <title>{`${addon.name} · Warden Creations`}</title>
-      <meta name="description" content={addon.blurb} />
+      <Seo
+        {...addon.seo} path={addonPath(addon)} data={addonSchema(addon)}
+        image={`${import.meta.env.BASE_URL}img/og/${addon.slug}.jpg`} imageAlt={addon.coverAlt}
+      />
 
       <div className="cs-banner" ref={bannerRef} style={{ "--focus": addon.bannerFocus }}>
         <div className="cs-banner-art">
@@ -57,7 +62,7 @@ function Addon({ addon }) {
             <AddonVideo video={addon.video} />
           ) : (
             <figure className="cover">
-              <img src={addon.cover} alt={addon.coverAlt} width="1600" height="756" />
+              <img src={addon.cover} alt={addon.coverAlt} width="1600" height="756" loading="lazy" decoding="async" />
             </figure>
           )}
           <PageLinks links={addon.links} />
@@ -74,6 +79,8 @@ function Addon({ addon }) {
         {addon.sections.map((section) => (
           <AddonSection key={section.id} section={section} />
         ))}
+
+        <Faq addon={addon} />
 
         <SlideLink className="next themed" style={themeVars(next)} to={`/addons/${next.slug}`}>
           <small>Next add-on</small>

@@ -120,6 +120,12 @@ figure.fig figcaption { text-align: center; }
 .features b { display: block; font-size: 17px; margin-bottom: 4px; }
 .features span { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
 
+/* FAQ */
+.faq { max-width: var(--prose); margin: 32px auto 0; display: grid; gap: 14px; }
+.faq > div { background: var(--surface); border: 1px solid var(--line); padding: 18px 20px 20px; }
+.faq h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 6px; }
+.faq p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
 /* Next add-on: carries the next add-on's theme, so its arrow is that add-on's color */
 .next { margin-top: 110px; display: block; text-decoration: none; padding: 40px 0; border-top: 1px solid var(--line); }
 .next small { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }

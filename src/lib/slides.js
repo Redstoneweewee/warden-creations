@@ -30,12 +30,9 @@ export const prefersReducedMotion = () =>
 // buttons. Runs as the router's first subscriber, so it lands before React Router starts the view
 // transition; the attribute only styles ::view-transition pseudo-elements, so it can stay set between slides.
 export function trackSlides(router) {
-  // The router's own location keeps the basename (/warden-creations/...); the row is written without it
-  const base = router.basename === "/" ? "" : router.basename;
-  const strip = (path) => (base && path.startsWith(base) ? path.slice(base.length) || "/" : path);
-  let current = strip(router.state.location.pathname);
+  let current = router.state.location.pathname;
   router.subscribe((state) => {
-    const next = strip(state.location.pathname);
+    const next = state.location.pathname;
     if (next === current) return;
     document.documentElement.dataset.slide = slideDirection(current, next);
     current = next;
