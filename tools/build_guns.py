@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -68,21 +69,39 @@ SHOOT = r"""async ([name, content, W]) => {
   return [url, cubes];
 }"""
 
-with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, sync_playwright() as play:
-    app = subprocess.Popen([BLOCKBENCH, f"--remote-debugging-port={PORT}", "--userData", profile, f"--user-data-dir={profile}"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        for _ in range(40):
-            try:
-                page = play.chromium.connect_over_cdp(f"http://127.0.0.1:{PORT}").contexts[0].pages[0]
-                page.wait_for_function("typeof Codecs !== 'undefined' && Preview.selected", timeout=20000)
-                break
-            except Exception:
-                time.sleep(0.5)
+
+@contextmanager
+def blockbench():
+    """A page of a fresh Blockbench, closed again at the end."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, sync_playwright() as play:
+        app = subprocess.Popen([BLOCKBENCH, f"--remote-debugging-port={PORT}", "--userData", profile, f"--user-data-dir={profile}"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(40):
+                try:
+                    page = play.chromium.connect_over_cdp(f"http://127.0.0.1:{PORT}").contexts[0].pages[0]
+                    page.wait_for_function("typeof Codecs !== 'undefined' && Preview.selected", timeout=20000)
+                    break
+                except Exception:
+                    time.sleep(0.5)
+            yield page
+        finally:
+            app.kill()
+
+
+def model(gun):
+    return (MODELS / gun / f"geometry.weeweejuice.{gun}.bbmodel").read_text(encoding="utf-8")
+
+
+def picture_of(url):
+    return Image.open(io.BytesIO(base64.b64decode(url.split(",")[1]))).convert("RGBA")
+
+
+if __name__ == "__main__":
+    with blockbench() as page:
         for gun in GUNS:
-            model = (MODELS / gun / f"geometry.weeweejuice.{gun}.bbmodel").read_text(encoding="utf-8")
-            url, cubes = page.evaluate(SHOOT, [gun, model, 2000])
-            shot = Image.open(io.BytesIO(base64.b64decode(url.split(",")[1]))).convert("RGBA")
+            url, cubes = page.evaluate(SHOOT, [gun, model(gun), 2000])
+            shot = picture_of(url)
             shot = shot.crop(shot.getbbox())
             k = min(SIZE[0] * FILL / shot.width, SIZE[1] * FILL / shot.height)
             shot = shot.resize((round(shot.width * k), round(shot.height * k)), Image.LANCZOS)
@@ -91,5 +110,3 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, sync_pl
             target = OUT / f"gun-{gun.replace('_', '-')}.webp"
             picture.save(target, "WEBP", quality=84, method=6)
             print(f"{target.name:26} {cubes} cubes, {target.stat().st_size // 1024} KB")
-    finally:
-        app.kill()

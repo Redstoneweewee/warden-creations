@@ -32,6 +32,7 @@ src/
 public/                 images, icons, favicon
 tools/build_og.py       link-preview images
 tools/build_guns.py     Simple Arsenal's gun pictures, shot in Blockbench from the pack's models
+tools/build_key_art.py  Simple Arsenal's cover, tile, and banner, drawn from the same models
 tools/build_variants.py smaller picture sizes and blurred previews
 tools/check_layout.py   responsive check: screenshots every page on phone, tablet, and desktop
 ```

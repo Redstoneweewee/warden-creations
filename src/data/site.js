@@ -53,8 +53,8 @@ export const moments = [
     eyebrow: "Simple Arsenal · Game feel",
     title: "1200 RPM, with recoil you can feel",
     text: "Headshots, spread, tactical reloads, and shell ejection: the details that made it my most downloaded add-on.",
-    img: img("arsenal/devlog.webp"),
-    alt: "Simple Arsenal dev log thumbnail: a player firing a pistol at a zombie",
+    img: img("arsenal/burst.webp"),
+    alt: "An AK-47 firing at a group of husks, with a muzzle flash and a flying casing",
   },
   {
     slug: "minecraft-fortify",
