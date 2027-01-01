@@ -30,6 +30,7 @@ CLIPS = {
     "reload": (NEW.format("reload"), GAME, 0, 6.6, 2.6),
     "scopes": (NEW.format("scopes"), GAME, 0, 9.4, 6.9),
     "sound": (NEW.format("sound"), (150, 84, 1344, 756), 0, 4.6, 1.75),
+    "premium": (PUBLIC / "clips/crafting.mp4", (480, 255, 800, 450), 7.5, 13.5, 2.8),  # the crafting clip's key moment, up close
     # One per gun, for the gun guide
     **{f"gun-{gun}": (NEW.format(f"gun-{gun}"), GAME, 0, end, still) for gun, end, still in [
         ("ak47", 3.5, 1.5), ("akm", 3.5, 1.5), ("m4a1", 3.4, 1.5), ("ar15", 3.8, 1.25), ("hk417", 3.8, .8), ("p90", 3.4, 1.5),

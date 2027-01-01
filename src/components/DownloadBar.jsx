@@ -4,6 +4,7 @@
 // One button for the resource pack (RES) and one for the behavior pack (BHV); an add-on without
 // direct pack links yet gets one button to its MCPEDL or CurseForge page.
 import { useEffect, useRef, useState } from "react";
+import { PremiumBadge } from "./Premium";
 
 // Matches the header's height (64px plus its 1px border) and the bar's `top` in addon.css
 const HEADER_H = 65;
@@ -16,20 +17,23 @@ function DownloadArrow() {
   );
 }
 
+const packName = ({ name, premium }) => (premium ? `${name} Premium` : name);
+
 function PackButtons({ addon }) {
   const { downloads, links } = addon;
+  const pack = packName(addon);
   if (downloads?.res && downloads?.bhv) {
     return (
       <div className="dl-buttons">
         <a className="dl-btn" href={downloads.res} target="_blank" rel="noopener noreferrer"
-          aria-label={`Download the ${addon.name} resource pack (RES)`}>
+          aria-label={`Download RES Pack: the ${pack} resource pack`}>
           <DownloadArrow />
-          <span className="dl-text"><b>Resource Pack</b><small>RES</small></span>
+          <span className="dl-text"><b>Download</b><small>RES Pack</small></span>
         </a>
         <a className="dl-btn" href={downloads.bhv} target="_blank" rel="noopener noreferrer"
-          aria-label={`Download the ${addon.name} behavior pack (BHV)`}>
+          aria-label={`Download BHV Pack: the ${pack} behavior pack`}>
           <DownloadArrow />
-          <span className="dl-text"><b>Behavior Pack</b><small>BHV</small></span>
+          <span className="dl-text"><b>Download</b><small>BHV Pack</small></span>
         </a>
       </div>
     );
@@ -39,7 +43,7 @@ function PackButtons({ addon }) {
     <div className="dl-buttons">
       <a className="dl-btn" href={page} target="_blank" rel="noopener noreferrer">
         <DownloadArrow />
-        <span className="dl-text"><b>Download</b><small>{links.mcpedl ? "MCPEDL" : "CurseForge"}</small></span>
+        <span className="dl-text"><b>Download</b><small>on {links.mcpedl ? "MCPEDL" : "CurseForge"}</small></span>
       </a>
     </div>
   );
@@ -78,10 +82,11 @@ export default function DownloadBar({ addon }) {
       <div className="dl-sentinel" ref={startRef} aria-hidden="true" />
       <aside className={`dl-bar${pinned ? ` is-pinned-${pinned}` : ""}`} aria-label={`Download ${addon.name}`}>
         <div className="dl-card">
-          <p className="dl-label">
-            <b>Download {addon.name}</b>
+          <div className="dl-label">
+            <b>{addon.name}</b>
+            {addon.premium && <PremiumBadge />}
             <small>{both ? "Free · install both packs" : "Free for Minecraft Bedrock"}</small>
-          </p>
+          </div>
           <PackButtons addon={addon} />
         </div>
       </aside>

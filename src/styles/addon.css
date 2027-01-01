@@ -271,13 +271,56 @@ figure.fig figcaption { text-align: center; }
 @keyframes dl-shine { 0% { transform: translateX(-130%); } 26%, 100% { transform: translateX(130%); } }
 .dl-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .dl-btn:active { transform: translateY(1px); box-shadow: var(--bevel-pressed); filter: none; }
-.dl-btn svg { width: 22px; height: 22px; flex: none; }
-.dl-text { display: flex; align-items: baseline; gap: 10px; }
-.dl-text b { font-size: 17px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-.dl-text small {
-  font-size: 11.5px; font-weight: 800; letter-spacing: .1em; padding: 3px 6px 2px;
-  background: rgba(0, 0, 0, .22); color: inherit;
+.dl-btn svg { width: 32px; height: 32px; flex: none; }
+.dl-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.dl-text b { font-size: 27px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.dl-text small { font-size: 14px; font-weight: 700; white-space: nowrap; }
+/* They pop in once, one after the other, when the page opens */
+.dl-btn { animation: dl-pop .55s cubic-bezier(.3, .7, .4, 1) .35s backwards; }
+.dl-btn + .dl-btn { animation-delay: .5s; }
+@keyframes dl-pop { 0% { opacity: 0; transform: scale(.6); } 45% { opacity: 1; transform: scale(1.1); } 72% { transform: scale(.97); } 100% { transform: none; } }
+
+/* ---------- Premium ---------- */
+/* Gold in both color schemes, so it stands out from the add-on's own color (components/Premium.jsx) */
+.premium-badge, .premium { --gold: #ffcb45; --gold-ink: #201300; }
+.premium-badge {
+  display: flex; align-items: center; gap: 7px; width: fit-content; margin: 5px 0 6px; padding: 4px 5px 7px 9px;
+  font-size: 16px; font-weight: 800; line-height: 1.2; white-space: nowrap; background: var(--gold); color: var(--gold-ink); box-shadow: var(--bevel-accent);
 }
+.premium-badge svg { width: 18px; height: 18px; }
+.premium-badge span { padding: 1px 7px; background: var(--gold-ink); color: var(--gold); }
+.premium { margin: 12px 0 28px; }
+.premium-banner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; padding: 28px;
+  color: #fff; background: linear-gradient(110deg, #6b4203, #2b1a04 60%); border: 3px solid var(--gold);
+}
+.premium-banner .clip { box-shadow: none; outline: 2px solid #000; }
+.premium-banner p { margin: 0; }
+.premium-kicker { font-size: 17px; font-weight: 600; }
+.premium h2 { display: flex; align-items: center; gap: 12px; margin: 2px 0 12px; font-size: clamp(32px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--gold); }
+.premium h2 svg { width: .95em; height: .95em; flex: none; }
+.premium-text { font-size: 17px; line-height: 1.55; }
+.premium .premium-free { display: inline-block; margin-top: 16px; padding: 5px 12px; font-weight: 800; background: var(--gold); color: var(--gold-ink); }
+
+.packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.pack { padding: 20px 22px; background: var(--surface); border: 3px solid var(--line); }
+.pack.gold { border-color: #e0a100; }
+.pack h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 24px; }
+.pack h3 svg { width: 24px; height: 24px; flex: none; color: #e0a100; }
+.pack > p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.pack.gold > p { color: var(--text); font-weight: 700; }
+.pack ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.pack li { display: grid; grid-template-columns: 84px minmax(0, 1fr) 26px; align-items: center; gap: 14px; min-height: 72px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 600; line-height: 1.3; }
+.pack-art { display: grid; place-items: center; width: 84px; height: 60px; background: #f3e3b5; } /* light in dark mode too, for the dark guns */
+.pack:not(.gold) .pack-art { background: #d5d5da; }
+.pack-art img { width: auto; height: auto; max-width: 76px; max-height: 50px; }
+.pack li svg { width: 26px; height: 26px; }
+.pack .check { color: #2f9e44; }
+.pack .cross { color: #e03131; }
+.pack [data-off] { color: var(--muted); text-decoration: line-through; }
+.pack [data-off] img { filter: grayscale(1); opacity: .35; }
+.premium-base { margin: 14px 0 0; font-size: 15px; text-align: center; color: var(--muted); }
+.premium-base svg { width: 13px; height: 13px; margin-left: 4px; }
 
 /* Install steps under the download bar */
 .install-steps { list-style: none; counter-reset: s; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -300,11 +343,23 @@ figure.fig figcaption { text-align: center; }
   .dl-bar { padding: 10px 0; }
   .dl-card { display: block; padding: 0; background: none; border: 0; }
   .dl-label { display: none; }
+  .dl-label:has(.premium-badge) { display: block; }
+  .dl-label > :not(.premium-badge) { display: none; }
+  .premium-badge { width: auto; justify-content: center; margin: 0 0 6px; padding: 3px 5px 6px; font-size: 15px; }
   .dl-buttons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-  .dl-btn { justify-content: center; padding: 10px 10px 14px; gap: 8px; }
-  .dl-text { flex-direction: column; align-items: flex-start; gap: 3px; }
-  .dl-text b { font-size: 15px; }
-  .dl-text small { font-size: 10px; padding: 2px 5px 1px; }
-  .dl-btn svg { width: 20px; height: 20px; }
-  .cs-section { scroll-margin-top: 150px; }
+  .dl-btn { justify-content: center; padding: 9px 6px 13px; gap: 8px; }
+  .dl-text { gap: 2px; }
+  .dl-text b { font-size: clamp(18px, 5.7vw, 26px); }
+  .dl-text small { font-size: 13px; }
+  .dl-btn svg { width: clamp(20px, 6vw, 28px); height: auto; }
+  .cs-section { scroll-margin-top: 185px; }
+  .premium-banner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 16px 16px; }
+  /* The two packs stay side by side, so they can still be compared: each row stacks its picture over its name */
+  .packs { gap: 8px; }
+  .pack { padding: 14px 10px; }
+  .pack h3 { font-size: 18px; gap: 5px; }
+  .pack h3 svg { width: 18px; height: 18px; }
+  .pack > p { font-size: 13px; }
+  .pack li { position: relative; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: center; justify-items: center; min-height: 118px; padding: 10px 0; text-align: center; font-size: 14.5px; }
+  .pack li svg { position: absolute; top: 8px; right: 0; width: 22px; height: 22px; }
 }

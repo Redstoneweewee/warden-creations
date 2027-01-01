@@ -16,6 +16,7 @@
 //   problem  one highlighted sentence            { type: "problem", text }
 //   callout  dashed note                         { type: "callout", text }
 //
+// premium: for an add-on with a Base and a Premium Pack whose `downloads` are the Premium one (components/Premium.jsx).
 // clip: a name from tools/build_clips.py (public/clips/<name>.mp4). stats: the "At a glance" numbers, left out without them.
 // shortcut: a short address that opens the add-on's page, like wardenmods.com/guns.
 // downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
@@ -204,8 +205,21 @@ export const addons = [
     video: { id: "B-Euqbo0Tuk", date: "2025-04-18T04:00:26-07:00", title: "Simple Arsenal 3D Guns Addon NEW CRAFTING UPDATE", poster: img("videos/simple-arsenal.webp") },
     links: { curseforge: CF + "simple-arsenal", mcpedl: DL + "simple-arsenal/", github: "https://github.com/Redstoneweewee/Simple-Arsenal" },
     downloads: { res: "https://bstlar.com/2l/ArsenalRYT", bhv: "https://bstlar.com/2l/ArsenalBYT" },
+    premium: {
+      text: "All 11 guns, plus survival crafting: build your guns, magazines, and ammo at the **Firearms Workbench**. The Base Pack can't do that.",
+      clip: "premium",
+      clipAlt: "Clicking Craft at the Firearms Workbench, then holding the new AK-47",
+      // base: whether the Base Pack has it too
+      features: [
+        { name: "All 11 guns", img: img("arsenal/gun-ak47.webp"), base: true },
+        { name: "Craft guns in survival", img: img("arsenal/material-workbench.webp") },
+        { name: "Craft magazines", img: img("arsenal/premium-magazines.webp") },
+        { name: "Craft ammo", img: img("arsenal/premium-ammo.webp") },
+      ],
+    },
     faq: [
       { q: "What guns are in Simple Arsenal?", a: "The AK-47, AKM, AR-15, M4A1, HK417, P90, UMP-45, MK13, AWM, Remington 870, and Desert Eagle." },
+      { q: "Is this the Premium or the Base Pack?", a: "The downloads on this page are the Premium Pack, and it's free. It has everything in the Base Pack, and it can craft guns, magazines, and ammo in survival." },
       { q: "How do you craft guns in survival?", a: "Mine Aluminum and Titanium, then build guns, magazines, and ammo at the Firearms Workbench. Crafting needs the free Premium Pack." },
       { q: "Does Simple Arsenal need experiments turned on?", a: "No. It works without any experimental toggles." },
     ],

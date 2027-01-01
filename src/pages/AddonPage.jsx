@@ -6,6 +6,7 @@ import SlideLink from "../components/SlideLink";
 import Icon from "../components/Icon";
 import Img from "../components/Img";
 import DownloadBar from "../components/DownloadBar";
+import Premium from "../components/Premium";
 import Faq from "../components/Faq";
 import Seo from "../components/Seo";
 import useBannerFade from "../hooks/useBannerFade";
@@ -56,6 +57,7 @@ function Addon({ addon }) {
         </section>
 
         <DownloadBar addon={addon} />
+        {addon.premium && <Premium addon={addon} />}
 
         <section className="cs-intro">
           <InstallSteps addon={addon} />

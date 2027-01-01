@@ -1,7 +1,7 @@
 """Simple Arsenal's crafting pictures: the ore blocks as Minecraft draws them in the inventory, with their ingot, and the
 workbench's own model shot in Blockbench (needs what build_guns.py needs, and NumPy). Afterwards run build_variants.py.
     python tools/build_materials.py "<the Simple Arsenal project folder>"
-Writes public/img/arsenal/material-<name>.webp.
+Writes public/img/arsenal/material-<name>.webp and premium-<name>.webp.
 """
 import sys
 from pathlib import Path
@@ -51,6 +51,13 @@ for name, ore in [("aluminum", "aluminum_ore"), ("titanium", "deepslate_titanium
     canvas.alpha_composite(cube, (0, 0))
     canvas.alpha_composite(ingot, (200 * S, 150 * S))
     save(name, canvas)
+# What only the Premium Pack can craft, besides guns, from the game's own icons
+for name, icons in [("magazines", ["magazines/rifle_30", "magazines/pistol_8"]), ("ammo", ["ammunition/bullet", "ammunition/shotgun_shell"])]:
+    icons = [icon.crop(icon.getbbox()) for icon in map(texture, (f"scripting_ui/{i}" for i in icons))]
+    pair = Image.new("RGBA", (icons[0].width + 10 + icons[1].width, 122))
+    for icon, x in zip(icons, (0, icons[0].width + 10)):
+        pair.alpha_composite(icon, (x, 0))
+    pair.save(OUT / f"premium-{name}.webp", "WEBP", lossless=True)
 with blockbench() as page:
     source = (TEXTURES.parent / "models/blocks/geometry.firearms_workbench.bbmodel").read_text(encoding="utf-8")
     bench = picture_of(page.evaluate(SHOOT, ["workbench", source, 1600, True])[0])
