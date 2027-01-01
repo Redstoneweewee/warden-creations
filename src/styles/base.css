@@ -113,13 +113,12 @@ button { font: inherit; color: inherit; }
 
 .text-btn { padding: 0; border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-/* Cookie question (visitors in Europe only): a small card in the corner. It makes room for the download bar when
-   that sits at the bottom, and stays behind it (z-index) everywhere else, so it never covers a download button. */
+/* Cookie question (visitors in Europe only): a small card in the corner. CookieNotice.jsx lifts it above the download
+   bar when they meet, and it stays behind the bar (z-index), so it never covers a download button. */
 .cookie-note {
   position: fixed; left: 16px; bottom: 16px; z-index: 14; width: min(300px, calc(100vw - 32px)); padding: 12px 14px 14px;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 13.5px; line-height: 1.45;
 }
-body:has(.dl-bar.is-pinned-bottom) .cookie-note { bottom: 116px; }
 .cookie-note p { margin: 0 0 10px; }
 .cookie-note div { display: flex; gap: 8px; }
 .cookie-note button { flex: 1; padding: 5px 10px 8px; font-weight: 600; cursor: pointer; }
