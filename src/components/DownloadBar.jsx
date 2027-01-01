@@ -4,7 +4,6 @@
 // One button for the resource pack (RES) and one for the behavior pack (BHV); an add-on without
 // direct pack links yet gets one button to its MCPEDL or CurseForge page.
 import { useEffect, useRef, useState } from "react";
-import { PremiumBadge } from "./Premium";
 
 // Matches the header's height (64px plus its 1px border) and the bar's `top` in addon.css
 const HEADER_H = 65;
@@ -22,18 +21,19 @@ const packName = ({ name, premium }) => (premium ? `${name} Premium` : name);
 function PackButtons({ addon }) {
   const { downloads, links } = addon;
   const pack = packName(addon);
+  const kind = addon.premium ? "Premium " : "";
   if (downloads?.res && downloads?.bhv) {
     return (
       <div className="dl-buttons">
         <a className="dl-btn" href={downloads.res} target="_blank" rel="noopener noreferrer"
-          aria-label={`Download RES Pack: the ${pack} resource pack`}>
+          aria-label={`Download ${kind}RES Pack: the ${pack} resource pack`}>
           <DownloadArrow />
-          <span className="dl-text"><b>Download</b><small>RES Pack</small></span>
+          <span className="dl-text"><b>Download</b><small>{kind}RES Pack</small></span>
         </a>
         <a className="dl-btn" href={downloads.bhv} target="_blank" rel="noopener noreferrer"
-          aria-label={`Download BHV Pack: the ${pack} behavior pack`}>
+          aria-label={`Download ${kind}BHV Pack: the ${pack} behavior pack`}>
           <DownloadArrow />
-          <span className="dl-text"><b>Download</b><small>BHV Pack</small></span>
+          <span className="dl-text"><b>Download</b><small>{kind}BHV Pack</small></span>
         </a>
       </div>
     );
@@ -79,14 +79,13 @@ export default function DownloadBar({ addon }) {
   const both = addon.downloads?.res && addon.downloads?.bhv;
   return (
     <>
-      <div className="dl-sentinel" ref={startRef} aria-hidden="true" />
+      <div className="dl-sentinel" id="download" ref={startRef} aria-hidden="true" />
       <aside className={`dl-bar${pinned ? ` is-pinned-${pinned}` : ""}`} aria-label={`Download ${addon.name}`}>
         <div className="dl-card">
-          <div className="dl-label">
-            <b>{addon.name}</b>
-            {addon.premium && <PremiumBadge />}
+          <p className="dl-label">
+            <b>{packName(addon)}</b>
             <small>{both ? "Free · install both packs" : "Free for Minecraft Bedrock"}</small>
-          </div>
+          </p>
           <PackButtons addon={addon} />
         </div>
       </aside>

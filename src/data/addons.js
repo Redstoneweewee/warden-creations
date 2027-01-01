@@ -200,7 +200,7 @@ export const addons = [
       title: "Simple Arsenal: 3D Guns Addon for Minecraft Bedrock",
       description: "Free gun addon for Minecraft Bedrock: AK-47, AR-15, P90, AWM, and more in 3D, with headshots, recoil, and smooth reloads. No experimental toggles.",
     },
-    title: "Simple Arsenal: 3D guns that feel right in Minecraft",
+    title: "Simple Arsenal Premium: 3D guns that feel right in Minecraft",
     lede: "Real 3D models, headshots, recoil, and reloads that flow. Simple Arsenal is my most downloaded add-on by far, built so that firing a gun in Bedrock feels as good as it looks.",
     video: { id: "B-Euqbo0Tuk", date: "2025-04-18T04:00:26-07:00", title: "Simple Arsenal 3D Guns Addon NEW CRAFTING UPDATE", poster: img("videos/simple-arsenal.webp") },
     links: { curseforge: CF + "simple-arsenal", mcpedl: DL + "simple-arsenal/", github: "https://github.com/Redstoneweewee/Simple-Arsenal" },
@@ -209,13 +209,10 @@ export const addons = [
       text: "All 11 guns, plus survival crafting: build your guns, magazines, and ammo at the **Firearms Workbench**. The Base Pack can't do that.",
       clip: "premium",
       clipAlt: "Clicking Craft at the Firearms Workbench, then holding the new AK-47",
-      // base: whether the Base Pack has it too
-      features: [
-        { name: "All 11 guns", img: img("arsenal/gun-ak47.webp"), base: true },
-        { name: "Craft guns in survival", img: img("arsenal/material-workbench.webp") },
-        { name: "Craft magazines", img: img("arsenal/premium-magazines.webp") },
-        { name: "Craft ammo", img: img("arsenal/premium-ammo.webp") },
-      ],
+      cards: {
+        premium: { img: "arsenal/pack-premium.webp", alt: "Free Premium Pack, guns and survival: all 11 guns, new v0.7 animations, and crafting guns, magazines, and ammo in survival. Get it free." },
+        base: { img: "arsenal/pack-base.webp", alt: "Base Pack, just the guns: all 11 guns and new v0.7 animations, but no crafting of guns, magazines, or ammo. Get Base on CurseForge." },
+      },
     },
     faq: [
       { q: "What guns are in Simple Arsenal?", a: "The AK-47, AKM, AR-15, M4A1, HK417, P90, UMP-45, MK13, AWM, Remington 870, and Desert Eagle." },
