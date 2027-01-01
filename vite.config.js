@@ -21,7 +21,12 @@ const prerender = {
     });
     try {
       const { render, addons, site } = await vite.ssrLoadModule("/src/entry-server.jsx");
-      const template = readFileSync(resolve(dist, "index.html"), "utf8");
+      // The styles go inside each page, so the first paint doesn't wait for a second download. The app's
+      // script gets low priority: the page reads and links fine without it, so pictures go first.
+      const template = readFileSync(resolve(dist, "index.html"), "utf8")
+        .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, (_, href) => `<style>${readFileSync(resolve(dist, `.${href}`), "utf8").trim()}</style>`)
+        .replace('<script type="module"', '<script type="module" fetchpriority="low"');
+      if (/rel="stylesheet"/.test(template) || !/fetchpriority="low"/.test(template)) throw new Error("Couldn't inline the styles or find the script");
       const fill = (html, mark, text) => {
         if (!html.includes(mark)) throw new Error(`index.html is missing ${mark}`);
         return html.replace(mark, () => text);

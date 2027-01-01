@@ -129,6 +129,11 @@ button { font: inherit; color: inherit; }
   transform: translateY(1px); box-shadow: var(--bevel-pressed);
 }
 
+/* ---------- Loading pictures ---------- */
+/* See-through art pulses in place until it loads (components/Img.jsx); photos show a blurred preview instead */
+img[data-loading] { background: color-mix(in srgb, var(--muted) 22%, transparent); animation: img-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes img-pulse { from { opacity: .35; } to { opacity: .8; } }
+
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

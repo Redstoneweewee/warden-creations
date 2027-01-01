@@ -8,6 +8,22 @@
       html { background: #f6f5f1; }
       @media (prefers-color-scheme: dark) { html { background: #0d0d10; } }
     </style>
+    <!-- On slow connections (the check in lib/network.js), pictures further down use their smallest file.
+         Runs as the page arrives, before any of them start loading. -->
+    <script>
+      (function (c) {
+        if (!c || !(c.saveData || /2g|3g/.test(c.effectiveType))) return;
+        var watch = new MutationObserver(function (changes) {
+          changes.forEach(function (change) {
+            change.addedNodes.forEach(function (el) {
+              if (el.tagName === "IMG" && el.srcset && el.loading === "lazy") el.sizes = "1px";
+            });
+          });
+        });
+        watch.observe(document, { childList: true, subtree: true });
+        addEventListener("DOMContentLoaded", function () { watch.disconnect(); });
+      })(navigator.connection);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />

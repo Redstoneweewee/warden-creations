@@ -10,7 +10,8 @@ The Warden Creations add-on site, live at [wardenmods.com](https://wardenmods.co
 - **Downloads:** each add-on's `downloads: { res, bhv }` fills the download bar under its title, which stays on screen: it waits at the bottom of the screen until you reach it, then pins under the header as you scroll. An add-on without them links to its MCPEDL or CurseForge page instead.
 - **Videos:** each add-on's `video: { id, title, poster }` is its YouTube video, played right on its page. Nothing loads from YouTube until you press play. Armor Trims has no video yet, so its page shows `cover` instead.
 - **Music (off for now):** waiting on a license for the track, so `music.enabled` in `src/data/site.js` is false and the MP3 is gitignored. When on, `lib/music.js` loops `public/audio/runaway.mp3` from the first click, tap, or key press (browsers block sound before that). It's turned down 15 dB, then scaled by the header's volume slider (50% to start, remembered between visits; the slider is curved, so 50% plays at 7% of that level). It pauses for videos and while the tab is hidden.
-- **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine.
+- **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine. After adding or changing a picture, run `python tools/build_variants.py`.
+- **Loading:** `components/Img.jsx` offers each big picture in several widths (`public/img/sized/`), so phones get small files and slow connections the smallest (`lib/network.js`). Until a picture arrives, a blurred preview or a soft pulse holds its place. The build puts the styles inside each page and gives the script low priority, so text shows first.
 
 ## Structure
 
@@ -29,6 +30,7 @@ src/
   styles/               tokens, base, grid, add-on pages, transitions
 public/                 images, icons, favicon
 tools/build_og.py       link-preview images
+tools/build_variants.py smaller picture sizes and blurred previews
 tools/check_layout.py   responsive check: screenshots every page on phone, tablet, and desktop
 ```
 

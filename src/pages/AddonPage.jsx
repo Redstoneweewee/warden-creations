@@ -4,6 +4,7 @@ import AddonSection, { Stats } from "../components/AddonSections";
 import AddonVideo from "../components/AddonVideo";
 import SlideLink from "../components/SlideLink";
 import Icon from "../components/Icon";
+import Img from "../components/Img";
 import DownloadBar from "../components/DownloadBar";
 import Faq from "../components/Faq";
 import Seo from "../components/Seo";
@@ -37,7 +38,7 @@ function Addon({ addon }) {
 
       <div className="cs-banner" ref={bannerRef} style={{ "--focus": addon.bannerFocus }}>
         <div className="cs-banner-art">
-          <img src={addon.banner} alt={addon.bannerAlt} fetchPriority="high" width="1920" height="900" />
+          <Img src={addon.banner} alt={addon.bannerAlt} sizes="(max-width: 600px) 400px, 100vw" priority style={{ backgroundPosition: "var(--focus)" }} />
         </div>
         <svg className="cs-slant" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path className="cut" d="M0 58L1440 97V100H0Z" />
@@ -62,7 +63,7 @@ function Addon({ addon }) {
             <AddonVideo video={addon.video} />
           ) : (
             <figure className="cover">
-              <img src={addon.cover} alt={addon.coverAlt} width="1600" height="756" loading="lazy" decoding="async" />
+              <Img src={addon.cover} alt={addon.coverAlt} sizes="(max-width: 600px) 80vw, (max-width: 1120px) 100vw, 1072px" />
             </figure>
           )}
           <PageLinks links={addon.links} />

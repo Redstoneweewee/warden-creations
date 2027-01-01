@@ -1,3 +1,4 @@
+import Img from "./Img";
 import SlideLink from "./SlideLink";
 import { themeVars } from "../lib/themeVars";
 import { addonBySlug } from "../data/addons";
@@ -8,7 +9,7 @@ export default function MomentBanner({ moment }) {
   return (
     <SlideLink className="banner themed" style={themeVars(addon)} to={`/addons/${addon.slug}#${moment.section}`}>
       <div className={`banner-img${moment.fit === "contain" ? " contain" : ""}`}>
-        <img src={moment.img} alt={moment.alt} loading="lazy" decoding="async" />
+        <Img src={moment.img} alt={moment.alt} sizes="(max-width: 800px) 80vw, 240px" />
       </div>
       <div className="banner-content">
         <div className="banner-eyebrow">{moment.eyebrow}</div>

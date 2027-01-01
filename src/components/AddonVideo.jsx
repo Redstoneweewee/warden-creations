@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { holdMusic } from "../lib/music";
 import { ExternalIcon } from "./Icon";
+import Img from "./Img";
 
 // YouTube's player API, loaded once, the first time a video is played
 let apiPromise;
@@ -60,7 +61,7 @@ export default function AddonVideo({ video }) {
           />
         ) : (
           <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${video.title}`}>
-            <img src={video.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+            <Img src={video.poster} alt="" sizes="(max-width: 600px) 80vw, (max-width: 1120px) 100vw, 1072px" />
             <span className="video-play" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
             </span>

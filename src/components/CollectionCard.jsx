@@ -1,3 +1,4 @@
+import Img from "./Img";
 import SlideLink from "./SlideLink";
 import { TileSlant } from "./Icon";
 import { themeVars } from "../lib/themeVars";
@@ -7,7 +8,7 @@ export default function CollectionCard({ addon }) {
   return (
     <SlideLink className="proof-card themed" style={themeVars(addon)} to={`/addons/${addon.slug}`}>
       <div className="proof-image">
-        <img src={addon.cover} alt="" width="1600" height="756" loading="lazy" decoding="async" />
+        <Img src={addon.cover} alt="" sizes="(max-width: 600px) 80vw, (max-width: 900px) 50vw, 360px" />
         <TileSlant />
       </div>
       <span className="proof-label">{addon.eyebrow}</span>

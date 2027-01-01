@@ -1,3 +1,4 @@
+import Img from "./Img";
 import RichText from "./RichText";
 
 // Renders one add-on page section and its blocks (block types are listed at the top of data/addons.js).
@@ -27,7 +28,7 @@ function Block({ block }) {
     case "pair":
       return (
         <div className="grid-2">
-          {block.figures.map((f) => <Figure key={f.img} {...f} />)}
+          {block.figures.map((f) => <Figure key={f.img} {...f} half />)}
         </div>
       );
     case "stats":
@@ -53,7 +54,7 @@ function Items({ items, small }) {
     <div className={cls}>
       {items.map((item) => (
         <div className="badge-card" key={item.img + item.name}>
-          <img src={item.img} alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <Img src={item.img} alt="" width="64" height="64" />
           <strong>{item.name}</strong>
           {item.note && <span>{item.note}</span>}
         </div>
@@ -67,7 +68,7 @@ function Renders({ items, light }) {
     <div className={`renders${light ? " light" : ""}`}>
       {items.map((item) => (
         <figure key={item.img}>
-          <img src={item.img} alt={`${item.name} render`} loading="lazy" decoding="async" />
+          <Img src={item.img} alt={`${item.name} render`} />
           <figcaption>{item.name}</figcaption>
         </figure>
       ))}
@@ -75,11 +76,16 @@ function Renders({ items, light }) {
   );
 }
 
-function Figure({ img, alt, caption, pixel, narrow }) {
+// How wide each kind of figure is shown, for picking a file size
+const FULL = "(max-width: 1120px) 100vw, 1072px";
+const NARROW = "(max-width: 800px) 100vw, 760px";
+const HALF = "(max-width: 600px) 100vw, (max-width: 1120px) 50vw, 524px";
+
+function Figure({ img, alt, caption, pixel, narrow, half }) {
   const cls = ["fig", pixel && "pixel", narrow && "narrow"].filter(Boolean).join(" ");
   return (
     <figure className={cls}>
-      <img src={img} alt={alt} loading="lazy" decoding="async" />
+      <Img src={img} alt={alt} sizes={pixel ? undefined : half ? HALF : narrow ? NARROW : FULL} />
       {caption && <figcaption><RichText text={caption} /></figcaption>}
     </figure>
   );
@@ -132,7 +138,7 @@ function Gallery({ items }) {
     <div className="gallery">
       {items.map((g) => (
         <figure key={g.img}>
-          <img src={g.img} alt={g.name} loading="lazy" decoding="async" width="900" height="300" />
+          <Img src={g.img} alt={g.name} width="900" height="300" />
           <figcaption>
             <b>{g.name}</b>
             <span>{g.note}</span>

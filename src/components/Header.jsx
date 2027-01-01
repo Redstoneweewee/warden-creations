@@ -1,4 +1,5 @@
 import { useLocation } from "react-router";
+import Img from "./Img";
 import SlideLink from "./SlideLink";
 import VolumeControl from "./VolumeControl";
 import { BackIcon, ExternalIcon, GridIcon, PlayIcon } from "./Icon";
@@ -17,7 +18,7 @@ export default function Header() {
           </SlideLink>
         )}
         <SlideLink className="brand" to="/">
-          <img className="mark" src={site.logo} alt="" width="32" height="32" />
+          <Img className="mark" src={site.logo} alt="" width="32" height="32" sizes="32px" loading="eager" />
           <span className="brand-name">{site.name}</span>
         </SlideLink>
         <nav className="view-toggle" aria-label="Site">
