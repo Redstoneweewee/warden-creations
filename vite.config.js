@@ -39,7 +39,11 @@ const prerender = {
       write("404.html", fill(fill(template, "<!--page-head-->", ""), "<!--page-body-->", ""));
       await page("/", "index.html");
       mkdirSync(resolve(dist, "addons"), { recursive: true });
-      for (const { slug } of addons) await page(`/addons/${slug}`, `addons/${slug}.html`);
+      for (const { slug, shortcut } of addons) {
+        await page(`/addons/${slug}`, `addons/${slug}.html`);
+        // A short address gets the same page; the app then shows the real address (src/main.jsx)
+        if (shortcut) await page(`/addons/${slug}`, `${shortcut}.html`);
+      }
 
       const urls = ["/", ...addons.map((a) => `/addons/${a.slug}`)].map((path) => `  <url><loc>${site.url}${path}</loc></url>`);
       write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);

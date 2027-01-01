@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { routes } from "./routes";
+import { addons } from "./data/addons";
 import { music } from "./data/site";
 import { startAnalytics } from "./lib/analytics";
 import { startMusic } from "./lib/music";
@@ -16,7 +17,10 @@ import "./styles/transitions.css";
 // Other spellings of a page's address (/index.html, /addons/x.html, /addons/x/) become the real one
 const { pathname, search, hash } = window.location;
 const clean = pathname.replace(/(\/index)?\.html$/, "").replace(/\/+$/, "") || "/";
-if (clean !== pathname) window.history.replaceState(window.history.state, "", clean + search + hash);
+// and so does an add-on's short address (/guns)
+const short = addons.find((a) => a.shortcut && clean === `/${a.shortcut}`);
+const real = short ? `/addons/${short.slug}` : clean;
+if (real !== pathname) window.history.replaceState(window.history.state, "", real + search + hash);
 
 const router = createBrowserRouter(routes);
 

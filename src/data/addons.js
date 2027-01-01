@@ -9,14 +9,15 @@
 //   stats    big numbers                        { type: "stats", items: [{ value, label }] }
 //   meters   labelled bars (0–100)              { type: "meters", items: [{ label, value, text }] }
 //   features numbered list of short points      { type: "features", items: [{ title, text }] }
-//   guns     pictures sliding by in one row     { type: "guns", items: [{ img, name, note }] }
+//   gunGuide Simple Arsenal's guns to click through (data/guns.js)  { type: "gunGuide" }
 //   clips    points, each with a looping clip    { type: "clips", items: [{ title, text, clip, alt }] }
 //   clip     one big looping clip                { type: "clip", clip, alt, caption }
 //   materials  see-through pictures in a row     { type: "materials", items: [{ img, name, alt }] }
 //   problem  one highlighted sentence            { type: "problem", text }
 //   callout  dashed note                         { type: "callout", text }
 //
-// clip: a name from tools/build_clips.py (public/clips/<name>.mp4). stats: the "At a glance" numbers, left out without them.
+// clip: a name from tools/build_clips.py (public/clips/<name>.avif). stats: the "At a glance" numbers, left out without them.
+// shortcut: a short address that opens the add-on's page, like wardenmods.com/guns.
 // downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
 // (components/DownloadBar.jsx). Without them the bar points to the add-on's MCPEDL or CurseForge page.
 // video: { id, date, title, poster } is the add-on's YouTube video, played on its page. Without one the page shows `cover`.
@@ -179,6 +180,7 @@ export const addons = [
 
   {
     slug: "simple-arsenal",
+    shortcut: "guns",
     tile: img("arsenal/tile.webp"),
     tileFocus: "50% 0%",
     name: "Simple Arsenal",
@@ -212,24 +214,9 @@ export const addons = [
         id: "guns",
         num: "01 · The guns",
         title: "Rifles, SMGs, snipers, and more",
-        body: ["Every gun has its own 3D model, sound, fire rate, and magazine, from the compact P90 to the long-barreled AWM."],
+        body: ["Every gun has its own 3D model, sound, fire rate, and magazine, from the compact P90 to the long-barreled AWM. Pick one to see it fire, how it performs, and what it takes to craft."],
         blocks: [
-          {
-            type: "guns",
-            items: [
-              { img: img("arsenal/gun-ak47.webp"), name: "AK-47", note: "Assault rifle" },
-              { img: img("arsenal/gun-akm.webp"), name: "AKM", note: "Assault rifle" },
-              { img: img("arsenal/gun-ar15.webp"), name: "AR-15", note: "Marksman rifle" },
-              { img: img("arsenal/gun-m4a1.webp"), name: "M4A1", note: "Assault rifle" },
-              { img: img("arsenal/gun-hk417.webp"), name: "HK417", note: "Marksman rifle" },
-              { img: img("arsenal/gun-p90.webp"), name: "P90", note: "SMG" },
-              { img: img("arsenal/gun-ump45.webp"), name: "UMP-45", note: "SMG" },
-              { img: img("arsenal/gun-mk13.webp"), name: "MK13", note: "Sniper" },
-              { img: img("arsenal/gun-awm.webp"), name: "AWM", note: "Sniper" },
-              { img: img("arsenal/gun-remington870.webp"), name: "Remington 870", note: "Shotgun" },
-              { img: img("arsenal/gun-desert-eagle.webp"), name: "Desert Eagle", note: "Pistol" },
-            ],
-          },
+          { type: "gunGuide" },
         ],
       },
       {
@@ -242,11 +229,11 @@ export const addons = [
             type: "clips",
             items: [
               { title: "Headshots", text: "Aim high for bonus damage on every mob.", clip: "headshot", alt: "An AK-47's red dot on a husk's head, and the shot that kills it" },
-              { title: "Recoil and spread", text: "Sustained fire climbs, so short bursts win fights.", clip: "recoil", alt: "An M4A1 emptying its magazine, kicking with every shot" },
-              { title: "Tactical reloads", text: "Reload early and keep the round in the chamber.", clip: "reload", alt: "An AK-47 getting a fresh magazine before the old one is empty" },
-              { title: "Muzzle flash and shells", text: "Every shot flashes and ejects a casing.", clip: "flash", alt: "An AK-47 firing at husks in slow motion, with muzzle flashes and flying casings" },
-              { title: "Directional sound", text: "Hear where shots come from in multiplayer.", clip: "sound", alt: "A player firing an AKM while rings of sound spread over the ground from every shot" },
-              { title: "Scopes", text: "Look through a working scope to zoom in on far targets.", clip: "scope", alt: "Aiming through an MK13's scope and hitting a husk far away" },
+              { title: "Recoil and spread", text: "Sustained fire climbs, so short bursts win fights.", clip: "spread", alt: "A P90 emptying into a target through its sight, then the bullet holes spread over the target up close" },
+              { title: "Tactical reloads", text: "Reload early and keep the round in the chamber.", clip: "reload", alt: "An AK-47 fires 10 of its 30 rounds, waits, and gets a fresh magazine with 20 still left" },
+              { title: "Muzzle flash and shells", text: "Every shot flashes and ejects a casing.", clip: "flash", alt: "An AK-47 firing at husks, with muzzle flashes and flying casings" },
+              { title: "Directional sound", text: "Hear where shots come from in multiplayer.", clip: "sound", alt: "A player fires an AK-47, rings of sound spread over the ground, and a second player turns around as they arrive" },
+              { title: "Scopes", text: "Look through a working ACOG or sniper scope. The MK13's zooms in even closer.", clip: "scopes", alt: "Aiming at a target through the HK417's ACOG, then through the MK13's sniper scope, which zooms in further" },
             ],
           },
         ],

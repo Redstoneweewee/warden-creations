@@ -1,5 +1,5 @@
 import Clip from "./Clip";
-import GunStrip from "./GunStrip";
+import GunGuide from "./GunGuide";
 import Img from "./Img";
 import RichText from "./RichText";
 
@@ -39,8 +39,8 @@ function Block({ block }) {
       return <Meters items={block.items} />;
     case "features":
       return <Features items={block.items} />;
-    case "guns":
-      return <GunStrip items={block.items} />;
+    case "gunGuide":
+      return <GunGuide />;
     case "clips":
       return <Clips items={block.items} />;
     case "clip":

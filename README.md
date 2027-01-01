@@ -11,6 +11,9 @@ The Warden Creations add-on site, live at [wardenmods.com](https://wardenmods.co
 - **Downloads:** each add-on's `downloads: { res, bhv }` fills the download bar under its title, which stays on screen: it waits at the bottom of the screen until you reach it, then pins under the header as you scroll. An add-on without them links to its MCPEDL or CurseForge page instead.
 - **Videos:** each add-on's `video: { id, title, poster }` is its YouTube video, played right on its page. Nothing loads from YouTube until you press play. Armor Trims has no video yet, so its page shows `cover` instead.
 - **Music (off for now):** waiting on a license for the track, so `music.enabled` in `src/data/site.js` is false and the MP3 is gitignored. When on, `lib/music.js` loops `public/audio/runaway.mp3` from the first click, tap, or key press (browsers block sound before that). It's turned down 15 dB, then scaled by the header's volume slider (50% to start, remembered between visits; the slider is curved, so 50% plays at 7% of that level). It pauses for videos and while the tab is hidden.
+- **Short addresses:** an add-on's `shortcut` gives its page a second, short address: [wardenmods.com/guns](https://wardenmods.com/guns) opens Simple Arsenal. The build writes the same page there, and the app then shows its real address.
+- **Clips:** the looping clips are animated pictures (AVIF, or WebP for older browsers), so they play by themselves everywhere like GIFs (`components/Clip.jsx`, made by `tools/build_clips.py`).
+- **Gun guide:** `components/GunGuide.jsx` is Simple Arsenal's in-game gun guide on the page. Its stats and recipes are in `data/guns.js`.
 - **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine. After adding or changing a picture, run `python tools/build_variants.py`.
 - **Loading:** `components/Img.jsx` offers each big picture in several widths (`public/img/sized/`), so phones get small files and slow connections the smallest (`lib/network.js`). Until a picture arrives, a blurred preview or a soft pulse holds its place. The build puts the styles inside each page and gives the script low priority, so text shows first.
 
@@ -33,7 +36,7 @@ public/                 images, icons, favicon
 tools/build_og.py       link-preview images
 tools/build_guns.py     Simple Arsenal's gun pictures, shot in Blockbench from the pack's models
 tools/build_materials.py  its ore and workbench pictures
-tools/build_clips.py    its looping clips (public/clips), cut from recorded footage
+tools/build_clips.py    its GIF-like looping clips (public/clips), cut from recorded footage
 tools/build_key_art.py  Simple Arsenal's cover, tile, and banner, drawn from the same models
 tools/build_variants.py smaller picture sizes and blurred previews
 tools/check_layout.py   responsive check: screenshots every page on phone, tablet, and desktop
