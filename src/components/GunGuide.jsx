@@ -9,6 +9,7 @@ const ART = `${import.meta.env.BASE_URL}img/arsenal/`;
 // it takes to craft (data/guns.js).
 export default function GunGuide() {
   const [gun, setGun] = useState(guns[0]);
+  const [sound, setSound] = useState(false); // stays on from gun to gun
 
   return (
     <div className="guide">
@@ -25,8 +26,7 @@ export default function GunGuide() {
       </div>
 
       <div className="guide-gun">
-        {/* key: a new picture per gun, so the last gun's clip doesn't stay up while this one loads */}
-        <Clip key={gun.key} name={`gun-${gun.key}`} alt={`Aiming and firing the ${gun.name}`} sizes="(max-width: 900px) 100vw, 720px" />
+        <Clip name={`gun-${gun.key}`} sound={sound} onSound={setSound} alt={`Aiming and firing the ${gun.name}`} sizes="(max-width: 900px) 100vw, 720px" />
         <div className="guide-name" aria-live="polite">
           <h3 className="h3">{gun.name}</h3>
           <p><b>{gun.type}.</b> {gun.note}</p>

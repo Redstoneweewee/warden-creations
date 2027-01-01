@@ -37,6 +37,7 @@ tools/build_og.py       link-preview images
 tools/build_guns.py     Simple Arsenal's gun pictures, shot in Blockbench from the pack's models
 tools/build_materials.py  its ore and workbench pictures
 tools/build_clips.py    its GIF-like looping clips (public/clips), cut from recorded footage
+tools/build_gun_sounds.py  the gun clips' sound, mixed from the add-on's sound files (run after build_clips.py)
 tools/build_key_art.py  Simple Arsenal's cover, tile, and banner, drawn from the same models
 tools/build_variants.py smaller picture sizes and blurred previews
 tools/check_layout.py   responsive check: screenshots every page on phone, tablet, and desktop
