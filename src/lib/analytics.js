@@ -49,7 +49,8 @@ export function startAnalytics() {
     }
     if (choice !== "granted") return;
   }
-  const whenIdle = () => (window.requestIdleCallback ?? setTimeout)(load);
+  // At most 2 seconds: a busy page or a background tab may not go idle for a long time. (Safari has no idle signal.)
+  const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 200));
   if (document.readyState === "complete") whenIdle();
   else window.addEventListener("load", whenIdle, { once: true });
 }
