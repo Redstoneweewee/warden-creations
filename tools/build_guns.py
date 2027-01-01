@@ -22,7 +22,7 @@ BLOCKBENCH = Path(os.environ["LOCALAPPDATA"]) / "Programs/Blockbench/Blockbench.
 PORT = 9334
 SIZE, FILL = (720, 480), 0.86  # the picture, and how much of it the gun may fill
 
-SHOOT = r"""async ([name, content, W]) => {
+SHOOT = r"""async ([name, content, W, block = false]) => {
   while (ModelProject.all.length) await ModelProject.all[0].close(true);
   Codecs.project.load(JSON.parse(content), { path: name + '.bbmodel', name: name + '.bbmodel', no_file: true });
   await new Promise(r => setTimeout(r, 900));
@@ -30,7 +30,7 @@ SHOOT = r"""async ([name, content, W]) => {
   // Keep the gun itself. Out: the player's arms, spare magazines, and what only shows while aiming
   const parents = c => { const o = []; for (let g = c.parent; g && g !== 'root'; g = g.parent) o.push(g.name); return o; };
   Cube.all.forEach(c => {
-    const o = parents(c);
+    const o = parents(c); if (block) { c.visibility = true; return; }
     c.visibility = o.includes('firearm') && !/arm$/i.test(o[0]) && !o.some(x => /spare|hologram|^dot\d*$|scope_ads_ring/i.test(x));
   });
   Canvas.updateVisibility(); Canvas.updateAll();
@@ -43,7 +43,7 @@ SHOOT = r"""async ([name, content, W]) => {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), F = V(0, -1, 0), U = V(0, 0, -1), model = Project.model_3d;
   const from = new THREE.Matrix4().makeBasis(F.clone().cross(U), U, F.clone().negate());
   const to = new THREE.Matrix4().makeBasis(V(-1, 0, 0), V(0, 1, 0), V(0, 0, -1));
-  model.position.set(0, 0, 0); model.quaternion.setFromRotationMatrix(to.multiply(from.transpose()));
+  model.position.set(0, 0, 0); if (!block) model.quaternion.setFromRotationMatrix(to.multiply(from.transpose()));
   scene.updateMatrixWorld(true);
 
   // Frame the gun

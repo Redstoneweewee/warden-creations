@@ -69,13 +69,15 @@ function Addon({ addon }) {
           <PageLinks links={addon.links} />
         </section>
 
-        <section className="cs-section" id="glance">
-          <div className="prose">
-            <span className="num">At a glance</span>
-            <h2 className="h2">{addon.name} in numbers</h2>
-          </div>
-          <Stats items={addon.stats} />
-        </section>
+        {addon.stats && (
+          <section className="cs-section" id="glance">
+            <div className="prose">
+              <span className="num">At a glance</span>
+              <h2 className="h2">{addon.name} in numbers</h2>
+            </div>
+            <Stats items={addon.stats} />
+          </section>
+        )}
 
         {addon.sections.map((section) => (
           <AddonSection key={section.id} section={section} />

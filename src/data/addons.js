@@ -9,10 +9,14 @@
 //   stats    big numbers                        { type: "stats", items: [{ value, label }] }
 //   meters   labelled bars (0–100)              { type: "meters", items: [{ label, value, text }] }
 //   features numbered list of short points      { type: "features", items: [{ title, text }] }
-//   gallery  wide images in a grid (guns)       { type: "gallery", items: [{ img, name, note }] }
+//   guns     pictures sliding by in one row     { type: "guns", items: [{ img, name, note }] }
+//   clips    points, each with a looping clip    { type: "clips", items: [{ title, text, clip, alt }] }
+//   clip     one big looping clip                { type: "clip", clip, alt, caption }
+//   materials  see-through pictures in a row     { type: "materials", items: [{ img, name, alt }] }
 //   problem  one highlighted sentence            { type: "problem", text }
 //   callout  dashed note                         { type: "callout", text }
 //
+// clip: a name from tools/build_clips.py (public/clips/<name>.mp4). stats: the "At a glance" numbers, left out without them.
 // downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
 // (components/DownloadBar.jsx). Without them the bar points to the add-on's MCPEDL or CurseForge page.
 // video: { id, date, title, poster } is the add-on's YouTube video, played on its page. Without one the page shows `cover`.
@@ -198,14 +202,9 @@ export const addons = [
     video: { id: "B-Euqbo0Tuk", date: "2025-04-18T04:00:26-07:00", title: "Simple Arsenal 3D Guns Addon NEW CRAFTING UPDATE", poster: img("videos/simple-arsenal.webp") },
     links: { curseforge: CF + "simple-arsenal", mcpedl: DL + "simple-arsenal/", github: "https://github.com/Redstoneweewee/Simple-Arsenal" },
     downloads: { res: "https://bstlar.com/2l/ArsenalRYT", bhv: "https://bstlar.com/2l/ArsenalBYT" },
-    stats: [
-      { value: "3.7M+", label: "downloads on CurseForge" },
-      { value: "1200", label: "rounds per minute on the fastest full-auto" },
-      { value: "0", label: "experimental toggles needed" },
-    ],
     faq: [
       { q: "What guns are in Simple Arsenal?", a: "The AK-47, AKM, AR-15, M4A1, HK417, P90, UMP-45, MK13, AWM, Remington 870, and Desert Eagle." },
-      { q: "How do you craft guns in survival?", a: "Mine Aluminum from y=62 down and Titanium below y=0, then build guns, magazines, and ammo at the Firearms Workbench. Crafting needs the free Premium Pack." },
+      { q: "How do you craft guns in survival?", a: "Mine Aluminum and Titanium, then build guns, magazines, and ammo at the Firearms Workbench. Crafting needs the free Premium Pack." },
       { q: "Does Simple Arsenal need experiments turned on?", a: "No. It works without any experimental toggles." },
     ],
     sections: [
@@ -216,7 +215,7 @@ export const addons = [
         body: ["Every gun has its own 3D model, sound, fire rate, and magazine, from the compact P90 to the long-barreled AWM."],
         blocks: [
           {
-            type: "gallery",
+            type: "guns",
             items: [
               { img: img("arsenal/gun-ak47.webp"), name: "AK-47", note: "Assault rifle" },
               { img: img("arsenal/gun-akm.webp"), name: "AKM", note: "Assault rifle" },
@@ -240,21 +239,14 @@ export const addons = [
         body: ["Most gun add-ons stop at a model and a projectile. Simple Arsenal layers the details players notice in the first ten seconds."],
         blocks: [
           {
-            type: "features",
+            type: "clips",
             items: [
-              { title: "Headshots", text: "Aim high for bonus damage on every mob." },
-              { title: "Recoil and spread", text: "Sustained fire climbs, so short bursts win fights." },
-              { title: "Tactical reloads", text: "Reload early and keep the round in the chamber." },
-              { title: "Muzzle flash and shells", text: "Every shot flashes and ejects a casing." },
-              { title: "Directional sound", text: "Hear where shots come from in multiplayer." },
-              { title: "Scopes", text: "Look through a working scope to zoom in on far targets." },
-            ],
-          },
-          {
-            type: "pair",
-            figures: [
-              { img: img("arsenal/burst.webp"), alt: "An AK-47 firing at a group of husks, with a muzzle flash, a flying casing, and a headshot", caption: "**Full auto.** Flash, casings, and a headshot, mid-burst." },
-              { img: img("arsenal/scope.webp"), alt: "Aiming an MK13's scope at a distant husk, its red crosshair on the target", caption: "**Scoped in.** The MK13's scope shows a clear, zoomed view." },
+              { title: "Headshots", text: "Aim high for bonus damage on every mob.", clip: "headshot", alt: "An AK-47's red dot on a husk's head, and the shot that kills it" },
+              { title: "Recoil and spread", text: "Sustained fire climbs, so short bursts win fights.", clip: "recoil", alt: "An M4A1 emptying its magazine, kicking with every shot" },
+              { title: "Tactical reloads", text: "Reload early and keep the round in the chamber.", clip: "reload", alt: "An AK-47 getting a fresh magazine before the old one is empty" },
+              { title: "Muzzle flash and shells", text: "Every shot flashes and ejects a casing.", clip: "flash", alt: "An AK-47 firing at husks in slow motion, with muzzle flashes and flying casings" },
+              { title: "Directional sound", text: "Hear where shots come from in multiplayer.", clip: "sound", alt: "A player firing an AKM while rings of sound spread over the ground from every shot" },
+              { title: "Scopes", text: "Look through a working scope to zoom in on far targets.", clip: "scope", alt: "Aiming through an MK13's scope and hitting a husk far away" },
             ],
           },
         ],
@@ -264,14 +256,22 @@ export const addons = [
         num: "03 · Survival",
         title: "Mine it, craft it, load it",
         body: [
-          "Guns belong in survival. Mine **Aluminum** anywhere from y=62 down, dig below y=0 for **Titanium**, then build your guns, magazines, and ammo at the **Firearms Workbench**.",
+          "Guns belong in survival. Mine **Aluminum** and **Titanium**, then build your guns, magazines, and ammo at the **Firearms Workbench**.",
         ],
         blocks: [
           {
-            type: "figure",
-            img: img("arsenal/guide.webp"),
-            alt: "The in-game gun guide: all 11 guns by type, with the AK-47's stats and the materials it needs",
-            caption: "**The gun guide.** Every gun's stats and materials on one screen. Crafting needs the free Premium Pack.",
+            type: "materials",
+            items: [
+              { img: img("arsenal/material-aluminum.webp"), name: "Aluminum", alt: "A block of aluminum ore and an aluminum ingot" },
+              { img: img("arsenal/material-titanium.webp"), name: "Titanium", alt: "A block of titanium ore and a titanium ingot" },
+              { img: img("arsenal/material-workbench.webp"), name: "Firearms Workbench", alt: "The Firearms Workbench, with tools on its shelves" },
+            ],
+          },
+          {
+            type: "clip",
+            clip: "crafting",
+            alt: "Browsing the M4A1, MK13, and Desert Eagle at the Firearms Workbench, then crafting an AK-47",
+            caption: "**At the workbench.** Pick a gun, see its stats and what it needs, and craft it. Crafting needs the free Premium Pack.",
           },
         ],
       },

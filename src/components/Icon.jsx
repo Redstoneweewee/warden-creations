@@ -66,3 +66,12 @@ export function TileSlant() {
     </svg>
   );
 }
+
+// For the clips' small play and pause button
+export function PlaySolidIcon() {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" /></svg>;
+}
+
+export function PauseIcon() {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z" /></svg>;
+}

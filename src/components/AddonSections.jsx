@@ -1,3 +1,5 @@
+import Clip from "./Clip";
+import GunStrip from "./GunStrip";
 import Img from "./Img";
 import RichText from "./RichText";
 
@@ -37,8 +39,14 @@ function Block({ block }) {
       return <Meters items={block.items} />;
     case "features":
       return <Features items={block.items} />;
-    case "gallery":
-      return <Gallery items={block.items} />;
+    case "guns":
+      return <GunStrip items={block.items} />;
+    case "clips":
+      return <Clips items={block.items} />;
+    case "clip":
+      return <BigClip {...block} />;
+    case "materials":
+      return <Materials items={block.items} />;
     case "problem":
       return <p className="problem"><RichText text={block.text} /></p>;
     case "callout":
@@ -133,18 +141,41 @@ function Features({ items }) {
   );
 }
 
-function Gallery({ items }) {
+// Each point on the left, its clip on the right
+function Clips({ items }) {
   return (
-    <div className="gallery">
-      {items.map((g) => (
-        <figure key={g.img}>
-          <Img src={g.img} alt={g.name} />
-          <figcaption>
-            <b>{g.name}</b>
-            <span>{g.note}</span>
-          </figcaption>
-        </figure>
+    <ol className="clips">
+      {items.map((c) => (
+        <li key={c.clip}>
+          <div>
+            <h3 className="h3">{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+          <Clip name={c.clip} alt={c.alt} sizes="(max-width: 600px) 100vw, 520px" />
+        </li>
       ))}
-    </div>
+    </ol>
+  );
+}
+
+function BigClip({ clip, alt, caption }) {
+  return (
+    <figure className="fig">
+      <Clip name={clip} alt={alt} sizes={FULL} big />
+      <figcaption><RichText text={caption} /></figcaption>
+    </figure>
+  );
+}
+
+function Materials({ items }) {
+  return (
+    <ul className="materials">
+      {items.map((m) => (
+        <li key={m.img}>
+          <Img src={m.img} alt={m.alt} />
+          <b>{m.name}</b>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -86,15 +86,56 @@
 .renders figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #c9c9d2; text-align: center; }
 .renders.light figcaption { color: var(--muted); }
 
-/* Wide images: guns */
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
-.gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 14px 14px 16px; }
-.gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface)); }
-/* Dark guns need a lighter backdrop than the rest of the dark theme */
-@media (prefers-color-scheme: dark) { .gallery img { background: color-mix(in srgb, var(--accent) 24%, #6b6b70); } }
-.gallery figcaption { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.gallery figcaption b { font-size: 15px; }
-.gallery figcaption span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+/* The guns: one row that slides by without end (components/GunStrip.jsx), straight on the page, fading out at both ends.
+   A thin line around each gun keeps the dark ones clear of the dark page. */
+.guns {
+  --gun: clamp(210px, 24vw, 290px); --gap: clamp(20px, 3vw, 40px); --edge: clamp(24px, 9vw, 110px);
+  width: calc(min(var(--wrap), 100vw) - 48px); margin-top: 28px; position: relative; left: 50%; transform: translateX(-50%);
+  overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--edge) calc(100% - var(--edge)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--edge) calc(100% - var(--edge)), transparent);
+}
+.guns-track { display: flex; width: max-content; animation: guns-slide 75s linear infinite; }
+.guns ul { list-style: none; display: flex; flex: none; gap: var(--gap); margin: 0; padding: 10px var(--gap) 10px 0; }
+.guns li { width: var(--gun); text-align: center; line-height: 1.35; }
+.guns img {
+  --o: color-mix(in srgb, var(--text) 78%, transparent); width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 6px;
+  filter: drop-shadow(1px 0 var(--o)) drop-shadow(-1px 0 var(--o)) drop-shadow(0 1px var(--o)) drop-shadow(0 -1px var(--o));
+}
+.guns b { display: block; font-size: 17px; }
+.guns span { font-size: 14px; color: var(--muted); }
+.guns.held { cursor: grabbing; }
+.guns.held .guns-track { animation-play-state: paused; }
+@media (hover: hover) { .guns:hover .guns-track { animation-play-state: paused; } }
+@keyframes guns-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .guns { overflow-x: auto; cursor: auto; touch-action: auto; }
+  .guns ul[aria-hidden] { display: none; }
+}
+
+/* Clips that loop like GIFs (components/Clip.jsx): the video fades in over its still */
+.clip { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--render-bg); box-shadow: var(--shadow); }
+.clip > img, .clip > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+figure.fig .clip > img { box-shadow: none; }
+.clip > video { opacity: 0; transition: opacity .2s ease; }
+.clip > video[data-started] { opacity: 1; }
+.clip > button {
+  position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 0; background: rgba(13, 13, 16, .62); color: #fff; cursor: pointer; transition: background-color .15s ease;
+}
+.clip > button:hover { background: rgba(13, 13, 16, .9); }
+.clip > button svg { width: 18px; height: 18px; }
+
+/* Points with a clip each: text on the left, clip on the right */
+.clips { list-style: none; max-width: 860px; margin: 44px auto 0; padding: 0; display: grid; gap: 36px; }
+.clips li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: center; }
+.clips h3 { font-size: 26px; margin-bottom: 8px; }
+.clips p { margin: 0; max-width: 34ch; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
+
+/* What guns are made of: see-through pictures straight on the page */
+.materials { list-style: none; margin: 36px auto 0; padding: 0; max-width: 860px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; }
+.materials img { height: clamp(96px, 17vw, 190px); width: auto; margin: 0 auto 14px; object-fit: contain; }
+.materials b { font-size: 17px; line-height: 1.3; }
 
 /* Figures */
 figure.fig { margin: 36px 0 0; }
@@ -140,7 +181,7 @@ figure.fig figcaption { text-align: center; }
 .not-found .lede { margin: 18px auto 28px; }
 
 @media (max-width: 900px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clips li { gap: 28px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
@@ -151,10 +192,15 @@ figure.fig figcaption { text-align: center; }
   .badge-grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .badge-card img { width: 56px; height: 56px; }
   .renders { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
-  .gallery { gap: 10px; }
-  .gallery figure { padding: 8px 8px 12px; }
-  .gallery figcaption { flex-direction: column; gap: 2px; }
-  .gallery figcaption span { font-size: 11px; letter-spacing: .05em; }
+  .guns { width: 100vw; }
+  .clips { gap: 40px; margin-top: 32px; }
+  .clip > button { right: 0; bottom: 0; width: 30px; height: 30px; }
+  .clip > button svg { width: 14px; height: 14px; }
+  .clips li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .clips h3 { font-size: 22px; margin-bottom: 4px; }
+  .clips p { max-width: none; }
+  .materials { gap: 10px; }
+  .materials b { display: block; font-size: 14.5px; }
   .meter-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .meter-row .meter { grid-column: 1 / -1; grid-row: 2; }
   .problem { font-size: 18px; padding: 20px; }

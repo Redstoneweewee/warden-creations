@@ -27,7 +27,7 @@ OVERFLOW_JS = """() => {
   const w = document.documentElement.clientWidth, bad = [];
   for (const el of document.querySelectorAll('body *')) {
     const r = el.getBoundingClientRect();
-    if (r.width && (r.right > w + 1 || r.left < -1) && !el.closest('.cs-section .num, svg, .skip')) {
+    if (r.width && (r.right > w + 1 || r.left < -1) && !el.closest('.cs-section .num, svg, .skip, .guns-track')) {
       bad.push((el.className && el.className.baseVal === undefined ? el.className : el.tagName) + ' ' + Math.round(r.left) + '..' + Math.round(r.right));
     }
   }
