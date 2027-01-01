@@ -1,7 +1,8 @@
 """Simple Arsenal's looping clips, cut from the recorded footage (needs OpenCV, Pillow, and imageio-ffmpeg).
     python tools/build_clips.py "<the SA Footage folder>" [clip names]
-They're animated pictures, so they play by themselves everywhere, like GIFs, but smoother and far smaller. Writes
-public/clips/<name>.avif, a smaller <name>.webp for browsers without AVIF, and the still public/img/clips/<name>.webp.
+Writes to public/clips, each in AV1 (.av1.mp4, the smallest) and H.264 (.mp4, plays everywhere): <name>, and <name>-small
+for phones and slow connections. <name>.webp is a light animated picture for when a browser won't start videos by itself
+(battery saver). The still goes to public/img/clips/<name>.webp.
 Afterwards run build_variants.py. The crafting clip was recorded on its own (an AK-47 made at the Firearms Workbench),
 so it isn't rebuilt here.
 """
@@ -18,7 +19,7 @@ from PIL import Image
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-FPS, SIZE, FADE = 30, (960, 540), 7  # FADE: how many pictures the end takes to blend into the start
+FPS, SIZE, SMALL, FADE = 30, (960, 540), (704, 396), 7  # FADE: how many pictures the end takes to blend into the start
 NEW, GAME = "Website clips/{}.mp4", (0, 0, 1530, 860)
 
 # name: footage, crop (x, y, w, h), from and to in seconds (starting with the FADE), when the still is taken (seconds into the clip)
@@ -113,21 +114,22 @@ def loop(pictures):
     return clip
 
 
-def write(name, pictures, still, size=SIZE, crf=38):
-    """Encodes the pictures (BGR) in both formats, plus the still."""
+def write(name, pictures, still, size=SIZE, small=SMALL):
+    """Encodes the pictures (BGR) in every format, plus the still."""
     (PUBLIC / "clips").mkdir(exist_ok=True)
     (PUBLIC / "img/clips").mkdir(exist_ok=True)
     Image.fromarray(pictures[round(still * FPS)][:, :, ::-1]).save(PUBLIC / f"img/clips/{name}.webp", "WEBP", quality=80, method=6)
     data = b"".join(p.tobytes() for p in pictures)
     source = [FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "{}x{}".format(*size), "-r", str(FPS), "-i", "-"]
-    jobs = {
-        f"{name}.avif": ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1",
-                         "-c:v", "libaom-av1", "-crf", str(crf), "-b:v", "0", "-cpu-used", "5", "-row-mt", "1", "-threads", "6", "-g", "300", "-loop", "0"],
-        f"{name}.webp": ["-vf", "fps=15,scale=640:-2:flags=area", "-c:v", "libwebp_anim", "-quality", "50", "-compression_level", "5", "-loop", "0"],
-    }
+    video = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", "-g", "300"]
+    jobs = {f"{name}.webp": ["-vf", "fps=15,scale=480:-2:flags=area", "-c:v", "libwebp_anim", "-quality", "45", "-compression_level", "5", "-loop", "0"]}
+    for end, (w, h), av1, h264 in [("", size, 42, 27), ("-small", small, 40, 27)]:
+        scale = ["-vf", f"scale={w}:{h}:flags=area:out_color_matrix=bt709:out_range=tv,format=yuv420p", *video]
+        jobs[f"{name}{end}.av1.mp4"] = [*scale, "-c:v", "libaom-av1", "-crf", str(av1), "-b:v", "0", "-cpu-used", "5", "-row-mt", "1", "-threads", "4"]
+        jobs[f"{name}{end}.mp4"] = [*scale, "-c:v", "libx264", "-crf", str(h264), "-preset", "veryslow", "-profile:v", "high", "-threads", "4"]
     for file, options in jobs.items():
         subprocess.run([*source, *options, str(PUBLIC / "clips" / file)], input=data, check=True)
-    print(name, f"{len(pictures) / FPS:.1f} s", {f: f"{(PUBLIC / 'clips' / f).stat().st_size // 1024} KB" for f in jobs}, flush=True)
+    print(name, f"{len(pictures) / FPS:.1f} s", *(f"{f[len(name):]} {(PUBLIC / 'clips' / f).stat().st_size // 1024} KB" for f in jobs), flush=True)
 
 
 def build(name):
@@ -146,5 +148,5 @@ def build(name):
 
 if __name__ == "__main__":
     FOOTAGE = Path(sys.argv[1])
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(5) as pool:
         list(pool.map(build, sys.argv[2:] or CLIPS))

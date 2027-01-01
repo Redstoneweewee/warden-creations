@@ -124,7 +124,9 @@
 
 /* Clips that loop like GIFs (components/Clip.jsx), over their still */
 .clip { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--render-bg); box-shadow: var(--shadow); }
-.clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip video { opacity: 0; }
+.clip video[data-started] { opacity: 1; }
 figure.fig .clip img { box-shadow: none; }
 
 /* Points with a clip each: text on the left, clip on the right */

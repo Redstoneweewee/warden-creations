@@ -16,7 +16,7 @@
 //   problem  one highlighted sentence            { type: "problem", text }
 //   callout  dashed note                         { type: "callout", text }
 //
-// clip: a name from tools/build_clips.py (public/clips/<name>.avif). stats: the "At a glance" numbers, left out without them.
+// clip: a name from tools/build_clips.py (public/clips/<name>.mp4). stats: the "At a glance" numbers, left out without them.
 // shortcut: a short address that opens the add-on's page, like wardenmods.com/guns.
 // downloads: { res, bhv } are the direct pack links shown in the download bar that pins under the header
 // (components/DownloadBar.jsx). Without them the bar points to the add-on's MCPEDL or CurseForge page.
