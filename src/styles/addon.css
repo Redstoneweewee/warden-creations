@@ -295,7 +295,7 @@ figure.fig figcaption { text-align: center; }
 
 /* The cards are pictures with a button drawn in, so each is one link. Side by side, or stacked where they'd get too small to read */
 .packs { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
-.packs a { flex: 0 1 406px; min-width: min(300px, 100%); transition: filter .15s ease, transform .15s ease; }
+.packs a { flex: 1 1 300px; max-width: 406px; transition: filter .15s ease, transform .15s ease; }
 .packs a:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .packs img { display: block; width: 100%; height: auto; }
 
@@ -306,12 +306,16 @@ figure.fig figcaption { text-align: center; }
 .install-steps b { display: block; font-size: 15px; line-height: 1.35; }
 .install-steps span { font-size: 14px; color: var(--muted); line-height: 1.5; }
 
+/* Or a picture of them (an add-on's installArt) */
+.install-art { display: block; width: 100%; max-width: 836px; height: auto; margin: 12px auto 0; }
+
 /* Secondary page links: neutral, so the pack buttons stay the obvious action */
 .link-chips.page-links a { background: var(--raised); color: var(--text); box-shadow: var(--bevel); }
 .link-chips.page-links a:hover { background: var(--btn-hover); filter: none; }
 
 @media (max-width: 900px) {
   .dl-label small { display: none; }
+  .dl-label b { white-space: normal; }
   .install-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .install-steps li { padding: 12px 14px; }
 }

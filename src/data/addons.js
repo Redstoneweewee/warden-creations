@@ -16,6 +16,7 @@
 //   problem  one highlighted sentence            { type: "problem", text }
 //   callout  dashed note                         { type: "callout", text }
 //
+// installArt: a picture of the install steps instead of the usual text (tools/build_packs.py).
 // premium: for an add-on with a Base and a Premium Pack whose `downloads` are the Premium one (components/Premium.jsx).
 // clip: a name from tools/build_clips.py (public/clips/<name>.mp4). stats: the "At a glance" numbers, left out without them.
 // shortcut: a short address that opens the add-on's page, like wardenmods.com/guns.
@@ -214,6 +215,10 @@ export const addons = [
         base: { img: "arsenal/pack-base.webp", alt: "Base Pack, just the guns: all 11 guns and new v0.7 animations, but no crafting of guns, magazines, or ammo. Get Base on CurseForge." },
       },
     },
+    installArt: {
+      src: img("arsenal/steps-install.webp"),
+      alt: "1. Download: get both files. 2. Open: Minecraft imports them. 3. Activate: turn both on and play.",
+    },
     faq: [
       { q: "What guns are in Simple Arsenal?", a: "The AK-47, AKM, AR-15, M4A1, HK417, P90, UMP-45, MK13, AWM, Remington 870, and Desert Eagle." },
       { q: "Is this the Premium or the Base Pack?", a: "The downloads on this page are the Premium Pack, and it's free. It has everything in the Base Pack, and it can craft guns, magazines, and ammo in survival." },
@@ -222,36 +227,8 @@ export const addons = [
     ],
     sections: [
       {
-        id: "guns",
-        num: "01 · The guns",
-        title: "Rifles, SMGs, snipers, and more",
-        body: ["Every gun has its own 3D model, sound, fire rate, and magazine, from the compact P90 to the long-barreled AWM. Pick one to see it fire, how it performs, and what it takes to craft."],
-        blocks: [
-          { type: "gunGuide" },
-        ],
-      },
-      {
-        id: "feel",
-        num: "02 · Game feel",
-        title: "The small things that make a gun feel real",
-        body: ["Most gun add-ons stop at a model and a projectile. Simple Arsenal layers the details players notice in the first ten seconds."],
-        blocks: [
-          {
-            type: "clips",
-            items: [
-              { title: "Headshots", text: "Aim high for bonus damage on every mob.", clip: "headshot", alt: "An AK-47's red dot on a husk's head, and the shot that kills it" },
-              { title: "Recoil and spread", text: "Sustained fire climbs, so short bursts win fights.", clip: "spread", alt: "A P90 emptying into a target through its sight, then the bullet holes spread over the target up close" },
-              { title: "Tactical reloads", text: "Reload early and keep the round in the chamber.", clip: "reload", alt: "An AK-47 fires 10 of its 30 rounds, waits, and gets a fresh magazine with 20 still left" },
-              { title: "Muzzle flash and shells", text: "Every shot flashes and ejects a casing.", clip: "flash", alt: "An AK-47 firing at husks, with muzzle flashes and flying casings" },
-              { title: "Directional sound", text: "Hear where shots come from in multiplayer.", clip: "sound", alt: "A player fires an AK-47, rings of sound spread over the ground, and a second player turns around as they arrive" },
-              { title: "Scopes", text: "Look through a working ACOG or sniper scope. The MK13's zooms in even closer.", clip: "scopes", alt: "Aiming at a target through the HK417's ACOG, then through the MK13's sniper scope, which zooms in further" },
-            ],
-          },
-        ],
-      },
-      {
         id: "crafting",
-        num: "03 · Survival",
+        num: "01 · Survival",
         title: "Mine it, craft it, load it",
         body: [
           "Guns belong in survival. Mine **Aluminum** and **Titanium**, then build your guns, magazines, and ammo at the **Firearms Workbench**.",
@@ -270,6 +247,34 @@ export const addons = [
             clip: "crafting",
             alt: "Browsing the M4A1, MK13, and Desert Eagle at the Firearms Workbench, then crafting an AK-47",
             caption: "**At the workbench.** Pick a gun, see its stats and what it needs, and craft it. Crafting needs the free Premium Pack.",
+          },
+        ],
+      },
+      {
+        id: "guns",
+        num: "02 · The guns",
+        title: "Rifles, SMGs, snipers, and more",
+        body: ["Every gun has its own 3D model, sound, fire rate, and magazine, from the compact P90 to the long-barreled AWM. Pick one to see it fire, how it performs, and what it takes to craft."],
+        blocks: [
+          { type: "gunGuide" },
+        ],
+      },
+      {
+        id: "feel",
+        num: "03 · Game feel",
+        title: "The small things that make a gun feel real",
+        body: ["Most gun add-ons stop at a model and a projectile. Simple Arsenal layers the details players notice in the first ten seconds."],
+        blocks: [
+          {
+            type: "clips",
+            items: [
+              { title: "Headshots", text: "Aim high for bonus damage on every mob.", clip: "headshot", alt: "An AK-47's red dot on a husk's head, and the shot that kills it" },
+              { title: "Recoil and spread", text: "Sustained fire climbs, so short bursts win fights.", clip: "spread", alt: "A P90 emptying into a target through its sight, then the bullet holes spread over the target up close" },
+              { title: "Tactical reloads", text: "Reload early and keep the round in the chamber.", clip: "reload", alt: "An AK-47 fires 10 of its 30 rounds, waits, and gets a fresh magazine with 20 still left" },
+              { title: "Muzzle flash and shells", text: "Every shot flashes and ejects a casing.", clip: "flash", alt: "An AK-47 firing at husks, with muzzle flashes and flying casings" },
+              { title: "Directional sound", text: "Hear where shots come from in multiplayer.", clip: "sound", alt: "A player fires an AK-47, rings of sound spread over the ground, and a second player turns around as they arrive" },
+              { title: "Scopes", text: "Look through a working ACOG or sniper scope. The MK13's zooms in even closer.", clip: "scopes", alt: "Aiming at a target through the HK417's ACOG, then through the MK13's sniper scope, which zooms in further" },
+            ],
           },
         ],
       },

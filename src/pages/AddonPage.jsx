@@ -98,6 +98,7 @@ function Addon({ addon }) {
 
 // How to install, right under the download bar
 function InstallSteps({ addon }) {
+  if (addon.installArt) return <Img className="install-art" {...addon.installArt} sizes="(max-width: 870px) 100vw, 836px" />;
   const both = addon.downloads?.res && addon.downloads?.bhv;
   return (
     <ol className="install-steps">
