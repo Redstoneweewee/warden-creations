@@ -15,6 +15,7 @@ The Warden Creations add-on site, live at [wardenmods.com](https://wardenmods.co
 - **Short addresses:** an add-on's `shortcut` gives its page a second, short address: [wardenmods.com/guns](https://wardenmods.com/guns) opens Simple Arsenal. The build writes the same page there, and the app then shows its real address.
 - **Clips:** the looping clips are silent videos that play by themselves like GIFs (`components/Clip.jsx`, made by `tools/build_clips.py`). Animated pictures (GIF, AVIF, WebP) play in slow motion on phones, so they're only the fallback for battery savers that block videos. Phones and slow connections get the `-small` files.
 - **Gun guide:** `components/GunGuide.jsx` is Simple Arsenal's in-game gun guide on the page. Its stats and recipes are in `data/guns.js`.
+- **Press kit:** [wardenmods.com/press/simple-arsenal](https://wardenmods.com/press/simple-arsenal) has clips, pictures, and GIFs for creators who showcase Simple Arsenal (`pages/PressKit.jsx`, `data/press.js`). It isn't linked, indexed, or in the sitemap. `tools/build_press.py` makes its files.
 - **Images:** WebP in `public/img/<add-on>/`, made by `tools/build_images.py` from the original asset folders. That script is local only (gitignored) because it points at folders on my machine. After adding or changing a picture, run `python tools/build_variants.py`.
 - **Loading:** `components/Img.jsx` offers each big picture in several widths (`public/img/sized/`), so phones get small files and slow connections the smallest (`lib/network.js`). Until a picture arrives, a blurred preview or a soft pulse holds its place. The build puts the styles inside each page and gives the script low priority, so text shows first.
 
@@ -58,7 +59,7 @@ npm run preview    # serve the build at http://localhost:4173/
 npm run lint
 ```
 
-Needs Node 20.11 or newer.
+Needs Node 20.15 or newer.
 
 Responsive check (with `npm run preview` running; uses the installed Chrome):
 

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { createServer, defineConfig } from "vite";
+import { zipFolder } from "./tools/press-zip.js";
 
 // Writes every page as finished HTML: its text, title, link preview, and search data are in the file
 // itself, so search engines and link previews don't have to run the app to see them. The app then
@@ -44,6 +45,12 @@ const prerender = {
         // A short address gets the same page; the app then shows the real address (src/main.jsx)
         if (shortcut) await page(`/addons/${slug}`, `${shortcut}.html`);
       }
+
+      // For creators only: left out of the sitemap
+      mkdirSync(resolve(dist, "press"), { recursive: true });
+      await page("/press/simple-arsenal", "press/simple-arsenal.html");
+      const kit = resolve(dist, "press/simple-arsenal");
+      zipFolder(kit, resolve(kit, "simple-arsenal-press-kit.zip"), "Simple Arsenal press kit");
 
       const urls = ["/", ...addons.map((a) => `/addons/${a.slug}`)].map((path) => `  <url><loc>${site.url}${path}</loc></url>`);
       write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);

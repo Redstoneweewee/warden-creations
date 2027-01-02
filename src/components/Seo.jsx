@@ -7,7 +7,8 @@ const absolute = (path) => site.url + path;
 //   path    the page's address ("/addons/simple-arsenal"); leave it out for pages that shouldn't be indexed
 //   image   a 1200×630 JPG (tools/build_og.py): some apps don't preview WebP
 //   data    schema.org objects describing the page to search engines
-export default function Seo({ title, description, path, image, imageAlt, data }) {
+//   noindex a page that gets link previews but stays out of search (the press kit)
+export default function Seo({ title, description, path, image, imageAlt, data, noindex }) {
   if (!path) {
     return (
       <>
@@ -20,7 +21,7 @@ export default function Seo({ title, description, path, image, imageAlt, data })
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="robots" content="max-image-preview:large" />
+      <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
       <link rel="canonical" href={absolute(path)} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={site.name} />
@@ -32,13 +33,13 @@ export default function Seo({ title, description, path, image, imageAlt, data })
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={imageAlt} />
       <meta name="twitter:card" content="summary_large_image" />
-      <script
+      {data && <script
         type="application/ld+json"
         // "<" is escaped so no text in the data can close the script tag
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c"),
         }}
-      />
+      />}
     </>
   );
 }

@@ -1,0 +1,58 @@
+// Simple Arsenal's press kit (pages/PressKit.jsx). The files come from tools/build_press.py.
+export const press = {
+  path: "/press/simple-arsenal",
+  title: "Simple Arsenal press kit | Warden Creations",
+  description: "Gameplay clips, pictures, and GIFs of Simple Arsenal, the free 3D guns add-on for Minecraft Bedrock, for your videos and thumbnails.",
+  heading: "Simple Arsenal press kit",
+  features: [
+    "11 animated 3D guns, from the 1200 RPM P90 to the AWM sniper",
+    "Reload, aim, sprint, and inspect animations, all remade in v0.7",
+    "Headshots, recoil, working scopes, and sights that glow at night",
+    "Survival crafting at the Firearms Workbench (Premium Pack)",
+    "Gun stats in the inventory, and an in-game guide: /sa:guide",
+    "Works in multiplayer, with no experimental toggles",
+    "Free on mobile, Xbox, and PC, for Minecraft 1.21.100 or newer",
+  ],
+  gifs: [
+    { file: "eleven", title: "All 11 guns", alt: "Each of the 11 guns drawn or fired in turn, with its name" },
+    { file: "headshots", title: "Headshots", alt: "An AR-15 takes down a row of husks with headshots" },
+    { file: "full-auto", title: "1200 RPM", alt: "A P90 sprays a group of husks at 1200 rounds per minute" },
+    { file: "shotgun", title: "12 gauge", alt: "A Remington 870 fires at husks up close" },
+    { file: "zoom", title: "Scopes", alt: "The MK13's scope zooms in on husks" },
+    { file: "night", title: "Glowing sights", alt: "Hunting husks at night with sights that glow" },
+    { file: "lean", title: "Lean and inspect", alt: "The AK-47 leans with the player, then gets inspected" },
+    { file: "drops", title: "3D drops", alt: "Guns thrown on the grass keep their 3D models" },
+    { file: "workbench", title: "Firearms Workbench", alt: "Browsing guns, stats, and materials at the Firearms Workbench" },
+  ],
+  videos: [
+    { file: "eleven", title: "All 11 guns in a row" },
+    { file: "mk13-scope-headshots", title: "MK13: scope headshots" },
+    { file: "ak47-red-dot-headshots", title: "AK-47: red dot headshots" },
+    { file: "headshots", title: "AR-15: headshots" },
+    { file: "desert-eagle-headshots", title: "Desert Eagle at sunset" },
+    { file: "full-auto", title: "P90: spraying a group" },
+    { file: "m4a1-full-auto", title: "M4A1: full auto" },
+    { file: "shotgun", title: "Remington 870 at sunset" },
+    { file: "zoom", title: "MK13: zooming the scope" },
+    { file: "night-scope", title: "Night: AWM scope" },
+    { file: "night-red-dot", title: "Night: AK-47 red dot" },
+    { file: "recoil", title: "AK-47: recoil on targets" },
+    { file: "inspect", title: "Inspecting five guns" },
+    { file: "lean", title: "AK-47: lean and inspect" },
+    { file: "sprint", title: "Sprinting" },
+    { file: "third-person", title: "Third person: three guns" },
+    { file: "strafe", title: "Third person: M4A1" },
+    { file: "drops", title: "3D drops" },
+    { file: "workbench", title: "Firearms Workbench" },
+  ],
+  pictures: [
+    { file: "key-art-wide", title: "Key art, wide", img: "arsenal/cover", alt: "Simple Arsenal key art: an AK-47 fires beside the other ten guns" },
+    { file: "key-art-square", title: "Key art, square", img: "press/key-art-square", alt: "The square version of the key art" },
+    { file: "all-11-guns", title: "Gun chart", img: "press/all-11-guns", alt: "A card for each of the 11 guns with its type, fire rate, and magazine size" },
+  ],
+};
+
+export const guns = [
+  ["ak47", "AK-47"], ["akm", "AKM"], ["m4a1", "M4A1"], ["ar15", "AR-15"], ["hk417", "HK417"], ["p90", "P90"],
+  ["ump45", "UMP-45"], ["mk13", "MK13"], ["awm", "AWM"], ["remington870", "Remington 870"], ["desert-eagle", "Desert Eagle"],
+].map(([file, name]) => ({ file, name }));

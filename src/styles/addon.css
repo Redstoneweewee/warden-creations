@@ -361,3 +361,30 @@ figure.fig figcaption { text-align: center; }
   .cs-section { scroll-margin-top: 165px; }
   .premium-banner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 16px 16px; }
 }
+
+/* Press kit (pages/PressKit.jsx) */
+.press-top { padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.press-top + .press-part { margin-top: 36px; }
+.press-main { justify-content: flex-start; }
+.press-main a { font-size: 17px; padding: 12px 22px 16px; }
+.press a small { font-size: .85em; font-weight: 500; opacity: .8; }
+.press-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; margin-top: 88px; }
+.press-facts ul { margin: 14px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.5; }
+.press-facts li { margin-bottom: 8px; }
+.press-facts a { color: var(--accent); font-weight: 500; overflow-wrap: anywhere; }
+.press-part { margin-top: 88px; }
+.press-part > .h3 { margin-top: 48px; }
+.press-note { margin: 10px 0 0; color: var(--muted); }
+.press-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.press-grid.guns { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.press-grid p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
+.press-grid p span small { color: var(--muted); }
+.press-grid p a { color: var(--accent); font-weight: 600; }
+.press-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--render-bg); box-shadow: var(--shadow); }
+.press-picture { aspect-ratio: 16 / 9; background: var(--render-bg); box-shadow: var(--shadow); }
+.press-picture img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 760px) {
+  .press-facts { grid-template-columns: minmax(0, 1fr); }
+  .press-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+}
+@media (max-width: 480px) { .press-grid:not(.guns) { grid-template-columns: minmax(0, 1fr); } .press-grid.guns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
