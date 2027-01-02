@@ -48,6 +48,7 @@ export function addonSchema(addon) {
       "@id": `${url}#addon`,
       url,
       name: addon.name,
+      ...(addon.version && { version: addon.version }),
       description: addon.seo.description,
       image: absolute(addon.cover),
       genre: "Minecraft Bedrock add-on",

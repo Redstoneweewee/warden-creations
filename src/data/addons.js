@@ -183,6 +183,8 @@ export const addons = [
   {
     slug: "simple-arsenal",
     shortcut: "guns",
+    // The newest version that the download buttons lead to. Simple Arsenal's tools/publish_release.py raises it with every release. null shows none
+    version: null,
     tile: img("arsenal/tile.webp"),
     tileFocus: "50% 0%",
     name: "Simple Arsenal",

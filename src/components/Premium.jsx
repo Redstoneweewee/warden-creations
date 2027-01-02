@@ -1,26 +1,9 @@
 import Clip from "./Clip";
 import Img from "./Img";
 import RichText from "./RichText";
-import { prefersReducedMotion } from "../lib/slides";
+import { popDownloads } from "../lib/popDownloads";
 
 const ROOT = import.meta.env.BASE_URL;
-
-// The download buttons are always on screen, so the page stays where it is and they pop and shine again (styles/addon.css).
-// With reduced motion nothing would show, so there the link just goes to them.
-function popDownloads(event) {
-  if (prefersReducedMotion()) return;
-  event.preventDefault();
-  document.querySelectorAll(".dl-btn").forEach((button, i) => {
-    const wait = i * 250;
-    button.style.animation = "none";
-    void button.offsetWidth; // makes the browser notice, so that it starts over
-    button.style.animation = "";
-    button.style.animationDelay = `${wait}ms`;
-    for (const shine of button.getAnimations({ subtree: true }).filter((a) => a.animationName === "dl-shine")) {
-      shine.currentTime = shine.effect.getTiming().delay + 300 - wait;
-    }
-  });
-}
 
 // Makes it plain that the page's downloads are the Premium Pack, not the Base Pack: a gold banner with a clip of what only
 // Premium can do, and the same two cards as on the add-on's CurseForge page (tools/build_packs.py).

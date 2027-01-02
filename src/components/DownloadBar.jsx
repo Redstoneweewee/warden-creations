@@ -83,7 +83,7 @@ export default function DownloadBar({ addon }) {
       <aside className={`dl-bar${pinned ? ` is-pinned-${pinned}` : ""}`} aria-label={`Download ${addon.name}`}>
         <div className="dl-card">
           <p className="dl-label">
-            <b>{packName(addon)}</b>
+            <b>{packName(addon)}{addon.version && ` ${addon.version}`}</b>
             <small>{both ? "Free · install both packs" : "Free for Minecraft Bedrock"}</small>
           </p>
           <PackButtons addon={addon} />

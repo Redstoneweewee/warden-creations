@@ -8,6 +8,7 @@ import Img from "../components/Img";
 import DownloadBar from "../components/DownloadBar";
 import Premium from "../components/Premium";
 import Faq from "../components/Faq";
+import VersionCheck from "../components/VersionCheck";
 import Seo from "../components/Seo";
 import useBannerFade from "../hooks/useBannerFade";
 import { addonPath, addonSchema } from "../lib/schema";
@@ -49,6 +50,7 @@ function Addon({ addon }) {
 
       <main id="main" className="wrap">
         <section className="cs-hero">
+          {addon.version && <p className="version-chip">Newest version: <b>{addon.version}</b></p>}
           <p className="eyebrow">
             Add-on {String(index + 1).padStart(2, "0")} · {addon.eyebrow}
           </p>
@@ -56,6 +58,7 @@ function Addon({ addon }) {
           <p className="lede">{addon.lede}</p>
         </section>
 
+        {addon.version && <VersionCheck addon={addon} />}
         <DownloadBar addon={addon} />
         {addon.premium && <Premium addon={addon} />}
 
